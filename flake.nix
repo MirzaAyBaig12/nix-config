@@ -272,12 +272,6 @@
                   bibata-material-cursor =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.bibata-material-cursor;
 
-                  drivedeck =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.drivedeck;
-
-                  euro-office =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.euro-office;
-
                   freelook =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.freelook;
 
