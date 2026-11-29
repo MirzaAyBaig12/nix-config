@@ -173,12 +173,25 @@
     }
   ];
 
+  # Userspace OOM killer. The kernel only steps in once everything is already
+  # grinding through swap; earlyoom watches available mem + free swap and kills
+  # the biggest process at 10% before the desktop turns into a slideshow.
+  services.earlyoom.enable = true;
+
   # Compatibility paths for software that expects /bin/bash and /bin/sh
   # symlinks for /bin/bash and /bin/sh, some non nix apps and scripts hardcode them
   # instead of using PATH. /usr/bin/env is already there on nixos
   systemd.tmpfiles.rules = [
     "L+ /bin/bash - - - - ${pkgs.bash}/bin/bash"
     "L+ /bin/sh - - - - ${pkgs.bash}/bin/sh"
+
+    # Profile picture. AccountsService reads this for every DE/greeter (DMS, COSMIC,
+    # GDM, etc). C+ copies a real file (not a symlink, greeters are picky about
+    # those) and replaces it on every switch. The Icon= line in
+    # /var/lib/AccountsService/users/ayaan_mirza already points here, so we only
+    # manage the image and leave the rest of that file alone.
+    # square one on purpose, DEs round it themselves
+    "C+ /var/lib/AccountsService/icons/ayaan_mirza 0644 root root - ${../.config/.img/profile-pic.square.png}"
   ];
 
   # Network identity and firewall
@@ -253,7 +266,7 @@
       };
     };
   };
-  networking.firewall.allowedTCPPorts = [ 9295 ];
+  networking.firewall.allowedTCPPorts = [ 9295 53317 ]; # 53317: LocalSend
   networking.firewall.allowedUDPPorts = [
     987
     9295
@@ -263,6 +276,7 @@
     9303
     9304
     9305
+    53317 # LocalSend discovery
   ];
 
   # Android compatibility
