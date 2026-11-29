@@ -77,19 +77,18 @@ See [`/modules/`](./modules/) for each configuration module, and [`/modules/home
 │   │   │   ├── superfile.nix       # superfile file manager + zoxide
 │   │   │   ├── vscode.nix          # VS Code settings and extensions
 │   │   │   ├── web-apps.nix        # web app desktop entries
-│   │   │   └── zsh.nix             # Oh-My-Zsh, PATH exports, flatpak() sync wrapper
+│   │   │   └── zsh.nix             # Oh-My-Zsh, PATH exports
 │   │   ├── gtk.hm.nix              # GTK theming (Catppuccin, gtk.css, dconf)
 │   │   ├── programs.hm.nix         # user-level home.packages and DankSearch
-│   │   ├── services.hm.nix         # user services (udiskie, flatpak updates, icon cache)
+│   │   ├── services.hm.nix         # user services (udiskie, icon cache)
 │   │   └── stylix.hm.nix           # HM-side Stylix (cursor, fonts, theming targets)
 │   ├── desktop.nix                 # display manager, audio, fonts, keymap, Bibata cursor
-│   ├── flatpak.nix                 # declarative Flatpak packages (Flathub only)
 │   ├── gtk.nix                     # Catppuccin GTK theme package, shared by both Stylix modules
 │   ├── home-manager.nix            # wires up Home Manager and its modules
 │   ├── niri.nix                    # niri compositor + DankMaterialShell, portals, xwayland-satellite
 │   ├── programs.nix                # system packages grouped by purpose, plus program options
 │   ├── secrets.nix                 # decrypts encrypted credentials from the private repo
-│   ├── services.nix                # accounts, Flatpak overrides, sudo-rs, printing
+│   ├── services.nix                # accounts, sudo-rs, printing
 │   ├── stylix.nix                  # system-wide Stylix theming (fonts, cursor, base16 scheme)
 │   └── system.nix                  # Lanzaboote, Plymouth, networking, Waydroid, swap, mounts
 ├── configuration.nix               # entry point — imports every module
@@ -119,24 +118,22 @@ See [`/modules/`](./modules/) for each configuration module, and [`/modules/home
 ### Apps & Tools
 | |                                                        |
 |---|--------------------------------------------------------|
-| **System Monitor** | Mission Center (Flatpak, primary), GNOME System Monitor, Fastfetch (terminal), DMS system monitor widget |
+| **System Monitor** | Mission Center (primary), GNOME System Monitor, Fastfetch (terminal), DMS system monitor widget |
 | **File Manager** | Superfile, Dolphin, and Yazi |
-| **Media Player** | VLC, Spotify (Flatpak) |
+| **Media Player** | VLC, Spotify, Rufin |
 | **Editors / IDE** | Visual Studio Code (primary, managed declaratively through Home Manager), VSCodium, Zed, Kate; Neovim is the default `$EDITOR` |
 | **Fonts** | Noto fonts, Noto Color Emoji, JetBrains Mono Nerd Font installed system-wide; Stylix themes GTK/QT apps in DejaVu Sans / DejaVu Sans Mono |
-| **Icon Theme** | Papirus-Dark, forced system-wide via Stylix (GTK + dconf) and applied to Flatpak apps via override |
-| **Image Viewer** | GNOME Image Viewer / Loupe (Flatpak) |
-| **Mail** | Thunderbird ESR (Flatpak) |
+| **Icon Theme** | Papirus-Dark, forced system-wide via Stylix (GTK + dconf) |
+| **Image Viewer** | Loupe |
+| **Mail** | Thunderbird (stable) |
 | **Chat** | Vesktop (via nixcord, Material Discord theme), Telegram, Teams for Linux, Ferdium |
 | **Productivity** | Obsidian, OnlyOffice, DankCalendar |
 | **Password Manager** | Proton Pass, oo7 (Secret Service) |
 | **Screenshots** | grim + slurp + Satty |
-| **Screen Recording** | Kooha (Flatpak) |
-| **Download Manager** | Free Download Manager |
-| **ISO Flashing** | KDE ISO Image Writer, Impression (Flatpak), Ventoy |
+| **ISO Flashing** | KDE ISO Image Writer, Impression, Ventoy |
 | **Disk & Partition Management** | GNOME Disks, KDE Partition Manager |
-| **App Store / Sideloading** | Bazaar, Gear Lever, Warehouse, Flatseal (Flatpak) |
-| **Gaming** | Steam, GameMode, Chiaki-NG, Hydra Launcher, SKLauncher, Modrinth, Sober, Bottles, ProtonPlus |
+| **File Sharing** | LocalSend |
+| **Gaming** | Steam, GameMode, Chiaki-NG, Hydra Launcher, SKLauncher, Modrinth, Bottles, ProtonPlus, Mocktail |
 | **Containers & Compatibility** | Podman, Docker, Distrobox, cpak, WinPodX (Windows apps as desktop entries), Waydroid |
 | **Development Tools** | Git, GitHub CLI, Python3 (pip, virtualenv), Node.js, GDB, Just, Sass, Flutter, nixd + nixfmt, direnv |
 
@@ -147,7 +144,7 @@ See [`/modules/`](./modules/) for each configuration module, and [`/modules/home
 | **Secure Boot** | Lanzaboote (signed UKIs) + sbctl, with auto-generate and auto-enroll of keys |
 | **Kernel** | Latest mainline from nixpkgs, with hibernation to a swapfile |
 | **Privilege Escalation** | sudo-rs |
-| **Package Formats** | Nix, Flatpak, AppImage |
+| **Package Formats** | Nix, AppImage |
  
 Wallpapers: [`/.config/wallpapers`](./.config/wallpapers/)
 
@@ -160,7 +157,7 @@ Wallpapers: [`/.config/wallpapers`](./.config/wallpapers/)
 ## System Modules
 
 ### flake.nix
-Entry point — defines inputs (nixpkgs unstable, Home Manager, Stylix, Catppuccin, Lanzaboote, DankMaterialShell, nix-flatpak, and the flake-packaged apps), the `Axiom` nixosConfiguration output, and the package overlays (stable Lix for nixpkgs-review/nix-eval-jobs/colmena, rounded Kvantum theme, Chiaki-NG fix).
+Entry point — defines inputs (nixpkgs unstable, Home Manager, Stylix, Catppuccin, Lanzaboote, DankMaterialShell, and the flake-packaged apps), the `Axiom` nixosConfiguration output, and the package overlays (stable Lix for nixpkgs-review/nix-eval-jobs/colmena, rounded Kvantum theme, Chiaki-NG fix).
 
 ### configuration.nix
 Imports every module, sets Lix as the Nix implementation, enables flakes, and sets the timezone, locale, and state version.
@@ -183,11 +180,8 @@ Builds the pinned Catppuccin GTK theme package, including the GTK2 murrine engin
 ### programs.nix
 Every installed application, grouped by purpose (browsers, development, communication, gaming, desktop, hardware, flake-packaged apps), plus program options: Steam, GameMode, nh, direnv, KDE Connect, nix-ld, AppImage, Natsumi/LibreWolf, Neovim, Podman, Docker, and cpak.
 
-### flatpak.nix
-Declarative Flatpak package list (Flathub only). Unmanaged Flatpaks get removed on rebuild, so add new apps here.
-
 ### services.nix
-System services: user account setup, Flatpak daemon (with global dark-mode + Papirus-Dark overrides), sudo-rs, AppArmor, udisks2, USBMUXD, printing/scanning (hplip/sane), and Avahi discovery.
+System services: user account setup, sudo-rs, AppArmor, udisks2, USBMUXD, printing/scanning (hplip/sane), and Avahi discovery.
 
 ### home-manager.nix
 User-level configuration managed through Home Manager. Keeps dotfiles and program configs organized into separate modules: GTK and Stylix theming, Niri settings in `programs.niri.settings`, user services, and per-app files such as zsh, VSCode, nixcord, superfile, and fastfetch. (See [`/modules/home-manager`](./modules/home-manager/))
