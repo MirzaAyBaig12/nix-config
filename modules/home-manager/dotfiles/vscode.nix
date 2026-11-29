@@ -278,6 +278,18 @@ in
         };
         "enable-crash-reporter" = false;
         "workbench".enableExperiments = false;
+
+        # keep token colors in sync with whatever theme is active (empty
+        # override = no custom token colors fighting the theme).
+        "editor.tokenColorCustomizations" = {};
+
+        # workbench.colorTheme is set to "Catppuccin Mocha" by the
+        # catppuccin module above, which applies to Codespaces when opening
+        # them from this install. Pin the preferred dark/light themes too so
+        # browser-based Codespaces and other remote sessions that auto-detect
+        # a color scheme land on Catppuccin Mocha instead of a stock theme.
+        "workbench.preferredDarkColorTheme" = "Catppuccin Mocha";
+        "workbench.preferredLightColorTheme" = "Catppuccin Mocha";
       };
     };
   };
