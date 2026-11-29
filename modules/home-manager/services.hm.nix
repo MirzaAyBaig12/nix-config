@@ -30,19 +30,6 @@
   #   graphical-session.target must be active.
   # -------------------------------------------------------------------------
 
-  # Update Flatpaks after every manual rebuild.
-  #
-  # Runs as the user rather than root.
-  # Intentionally not a service or timer.
-  home.activation.flatpakAutoUpdate =
-    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      if [ -n "''${INVOCATION_ID:-}" ]; then
-        echo "Systemd boot activation detected, skipping Flatpak update"
-      else
-        ${pkgs.flatpak}/bin/flatpak update -y --noninteractive || true
-      fi
-    '';
-
   # -------------------------------------------------------------------------
   # Icon theme cache activation
   # -------------------------------------------------------------------------
@@ -89,7 +76,6 @@
 
         SYS="/run/current-system/sw/share/icons"
         USR="/etc/profiles/per-user/${config.home.username}/share/icons"
-        FLATPAK="$HOME/.local/share/flatpak/exports/share/icons"
         LOCAL="$HOME/.local/share/icons"
 
         # --------------------------------------------------------------------
@@ -99,7 +85,7 @@
         theme_fingerprint() {
           name="$1"
 
-          for dir in "$SYS/$name" "$USR/$name" "$FLATPAK/$name"; do
+          for dir in "$SYS/$name" "$USR/$name"; do
             [ -e "$dir" ] || continue
 
             echo "== $dir"
@@ -165,17 +151,6 @@
               -rL \
               --no-preserve=mode \
               "$USR/$name/." \
-              "$LOCAL/$name/" \
-              2>/dev/null \
-              || true
-          fi
-
-          # Flatpak icon theme
-          if [ -d "$FLATPAK/$name" ]; then
-            $DRY_RUN_CMD cp \
-              -rL \
-              --no-preserve=mode \
-              "$FLATPAK/$name/." \
               "$LOCAL/$name/" \
               2>/dev/null \
               || true

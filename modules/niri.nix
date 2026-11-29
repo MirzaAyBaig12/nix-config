@@ -104,8 +104,6 @@
   # scope portals by session. niri uses the gtk + gnome portals.
   # Settings (color-scheme, accent-color, icon-theme) is forced to gtk, which reads
   # dconf/gsettings directly so it matches whats actually set in home-manager/gtk.nix
-  # this reaches flatpak apps automatically too, they talk to the same system wide
-  # portal service so no separate flatpak side config needed
   xdg.portal = {
     enable = true;
     extraPortals = [

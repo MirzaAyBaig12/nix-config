@@ -9,7 +9,7 @@
 
 let
   # ============================================================================
-  # 1. THEME VARIABLES & SCRIPTS (Including Flatpak GTK Overrides)
+  # 1. THEME VARIABLES & SCRIPTS
   # ============================================================================
   themeName = "Catppuccin-GTK-Mauve-Dark";
   
@@ -21,7 +21,7 @@ let
 
   themeSrc = "${catppuccinGtkTheme}/share/themes/${themeName}";
 
-  # Python script to handle blue-to-mauve color rotation for Flatpak theme compatibility[cite: 1, 2]
+  # Python script to handle blue-to-mauve color rotation in the theme files
   rotateBlueScript = pkgs.writers.writePython3 "rotate-blue.py" { } ''
     import colorsys
     import re
@@ -82,7 +82,7 @@ let
   '';
 
   gtk4Css = pkgs.writeText "gtk4.css" ''
-    /* real file, not a store symlink, so flatpak sandboxes can read it[cite: 1, 2] */
+    /* real file, not a store symlink, so apps that avoid symlinks can read it */
     @import url("catppuccin/gtk.css");
     ${config.gtk.gtk4.extraCss}
   '';
@@ -194,13 +194,13 @@ in
   };
 
   # ============================================================================
-  # 5. GTK TOOLKIT & FLATPAK REAL-FILE ACTIVATION OVERRIDES
+  # 5. GTK TOOLKIT & REAL-FILE ACTIVATION OVERRIDES
   # ============================================================================
   xdg.configFile."gtk-4.0/gtk.css".enable = lib.mkForce false;
   xdg.configFile."gtk-4.0/settings.ini".enable = lib.mkForce false;
   xdg.configFile."gtk-3.0/settings.ini".enable = lib.mkForce false;
 
-  home.activation.flatpakGtkRealFiles = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+  home.activation.gtkRealFiles = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     if [[ ! -v DRY_RUN ]]; then
       cfg="$HOME/.config"
       theme="$HOME/.local/share/themes/${themeName}"
@@ -441,7 +441,9 @@ in
 
     iconTheme = {
       name = lib.mkForce "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
+      # Closest Papirus folder colour to Catppuccin mauve (#cba6f7).
+      # From inputs.papirus-flake.overlays.default.
+      package = pkgs.papirus-git-magenta;
     };
     cursorTheme = {
       name = "Bibata-Material-Lilac";

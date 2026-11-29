@@ -27,8 +27,6 @@
     Environment=QS_ICON_THEME=Papirus-Dark
     Environment=XDG_DATA_DIRS=${lib.concatStringsSep ":" [
       "/run/current-system/sw/share"
-      "${config.home.homeDirectory}/.local/share/flatpak/exports/share"
-      "/var/lib/flatpak/exports/share"
       "${config.home.profileDirectory}/share"
       "/nix/profile/share"
       "/etc/profiles/per-user/${config.home.username}/share"
