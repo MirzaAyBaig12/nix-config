@@ -32,6 +32,7 @@
         ./home-manager/dotfiles/superfile.nix
         ./home-manager/dotfiles/vscode.nix
         ./home-manager/dotfiles/web-apps.nix
+        ./home-manager/dotfiles/zen.nix
         ./home-manager/dotfiles/zsh.nix
       ];
 
@@ -46,6 +47,8 @@
       # Home profile identity and compatibility version
       home = {
         stateVersion = "26.05";
+        # Silence the Home Manager <-> Nixpkgs release mismatch warning.
+        enableNixpkgsReleaseCheck = false;
         username = "ayaan_mirza";
         homeDirectory = "/home/ayaan_mirza";
       };
