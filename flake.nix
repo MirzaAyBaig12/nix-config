@@ -32,8 +32,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
-
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -92,6 +90,11 @@
 
     nix-ext-packages.url = "github:MirzaAyBaig12/nix-ext-packages";
 
+    papirus-flake = {
+      url = "github:MirzaAyBaig12/papirus-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     music2dap = {
       url = "github:MirzaAyBaig12/music2dap";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -138,6 +141,14 @@
     };
 
     lumine-capture.url = "github:Netflate/LumineCapture";
+
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
+    };
   };
 
   outputs =
@@ -147,7 +158,6 @@
       lix-module,
       iets,
       lanzaboote,
-      nix-flatpak,
       mac-style-plymouth,
       stylix,
       catppuccin,
@@ -164,6 +174,7 @@
       cpak,
       niri-flake,
       agenix,
+      zen-browser,
       ...
     }@inputs:
     {
@@ -209,9 +220,6 @@
             # iets.
             iets.nixosModules.default
 
-            # Declarative Flatpak Management.
-            nix-flatpak.nixosModules.nix-flatpak
-
             # System Theme Management.
             stylix.nixosModules.stylix
             catppuccin.nixosModules.catppuccin
@@ -256,6 +264,7 @@
                 catppuccin.homeModules.catppuccin
                 nix-ext-packages.homeManagerModules.browser-extensions
                 music2dap.homeManagerModules.music2dap
+                zen-browser.homeModules.beta
               ];
             }
 
@@ -272,14 +281,20 @@
                   bibata-material-cursor =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.bibata-material-cursor;
 
-                  freelook =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.freelook;
+                  elixiroffice =
+                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.elixiroffice;
 
                   iloader =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.iloader;
 
+                  ladybird =
+                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.ladybird;
+
                   prospect-mail =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.prospect-mail;
+
+                  yapfast =
+                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.yapfast;
                 })
               ];
             })
@@ -396,12 +411,9 @@
                     inputs.helium.packages.${prev.stdenv.hostPlatform.system}.default;
                 })
 
-                # Papirus folder color.
-                (final: prev: {
-                  papirus-icon-theme = prev.papirus-icon-theme.override {
-                    color = "violet";
-                  };
-                })
+                # Papirus from upstream master (folder colour is set where the
+                # icon theme is configured, in home-manager/stylix.hm.nix).
+                inputs.papirus-flake.overlays.default
               ];
             })
 
