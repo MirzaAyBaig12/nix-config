@@ -35,6 +35,10 @@ in
   stylix = {
     enable = true;
 
+    # Silence the Stylix <-> NixOS release mismatch warning. The HM side follows
+    # this value (stylix/home-manager-integration.nix), so one setting covers both.
+    enableReleaseChecks = false;
+
     # Don't let stylix auto-theme every target (chromium etc). Catppuccin handles
     # that (see the catppuccin block above), stylix only does what's explicitly enabled.
     autoEnable = false;
