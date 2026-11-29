@@ -295,6 +295,8 @@
 
                   yapfast =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.yapfast;
+                  mocktail = 
+                    inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.mocktail;
                 })
               ];
             })
