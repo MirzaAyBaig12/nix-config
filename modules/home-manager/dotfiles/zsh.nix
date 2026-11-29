@@ -8,7 +8,23 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     shellAliases.reload = "exec zsh";
+    history = {
+      size = 50000;
+      save = 50000;
+      share = true;
+      ignoreAllDups = true;
+      ignoreSpace = true;
+    };
     initContent = ''
+      # up/down = history search by PREFIX (type "nh" + up -> only cmds starting with nh)
+      autoload -U up-line-or-beginning-search down-line-or-beginning-search
+      zle -N up-line-or-beginning-search
+      zle -N down-line-or-beginning-search
+      bindkey '^[[A' up-line-or-beginning-search
+      bindkey '^[[B' down-line-or-beginning-search
+      bindkey '^[OA' up-line-or-beginning-search
+      bindkey '^[OB' down-line-or-beginning-search
+
       fastfetch -c ~/.config/fastfetch/compact-config.jsonc
       export PATH="$HOME/.local/bin:$PATH"
       export PATH="$HOME/.npm-global/bin:$PATH"
