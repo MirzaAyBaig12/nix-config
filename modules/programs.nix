@@ -12,7 +12,9 @@ let
     browsers = [
       firefoxpwa
       firefox
+      librewolf
       helium
+      ladybird
       tor-browser
       ungoogled-chromium
     ];
@@ -31,6 +33,7 @@ let
       sourcegit
       flutter
       distrobox
+      podman-desktop
       # adb + fastboot. programs.adb is removed; systemd 258 handles the udev uaccess rules
       android-tools
     ];
@@ -40,6 +43,7 @@ let
       obsidian
       ferdium
       onlyoffice-desktopeditors
+      elixiroffice
       dux-calendar
       chatgpt
       claude-desktop
@@ -50,11 +54,15 @@ let
       vesktop
       teams-for-linux
       telegram-desktop
+      yapfast # Discord/Matrix client (nix-ext-packages overlay, nightly prerelease)
+      thunderbird # stable channel
     ];
 
     # Audio and video playback.
     mediaPlayback = [
       vlc
+      spotify
+      rufin # music player for Jellyfin/Navidrome/Plex/Emby and local files
       kid3-qt # bulk tag + cover art editing
     ];
 
@@ -73,13 +81,16 @@ let
     creativeTools = [
       gimp
       kdePackages.kdenlive
+      loupe
     ];
 
     # Games, compatibility tools, and their runtime support.
     gaming = [
       gamemode
       winetricks
+      bottles
       protonplus
+      mocktail
 
       # Needed by hydralauncher/umu-run's Steam Runtime container.
       bubblewrap
@@ -95,8 +106,9 @@ let
       slurp
       satty
       adwaita-icon-theme
-      papirus-icon-theme
+      papirus-git-magenta
       hicolor-icon-theme
+      gnome-maps
       openscreen
     ];
 
@@ -114,6 +126,9 @@ let
       libnotify
       espeak
       unzip
+      peazip
+      localsend
+      mission-center
       libsForQt5.qtstyleplugin-kvantum
       matugen
       ffmpeg
@@ -133,6 +148,8 @@ let
     hardware = [
       gnome-disk-utility
       kdePackages.partitionmanager
+      kdePackages.isoimagewriter
+      impression # bootable drive creator
       parted
       sbctl
       refind
@@ -163,7 +180,6 @@ let
       pkgs.pulseaudio # pactl only, AirPlay audio routing (daemon stays off, pipewire-pulse handles it)
 
       # Development
-      inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.compas-tools
       inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.openidea
     ];
 
@@ -207,6 +223,16 @@ in
     clean.extraArgs = "--keep 3";
     flake = "/home/ayaan_mirza/nix-config";
   };
+
+  # iets pins every build it realises via symlinks in ~/.cache/iets/roots (each
+  # registered in /nix/var/nix/gcroots/auto), and nh only cleans *orphaned*
+  # gcroots, so those paths never get GC'd. Prune week-old roots right before
+  # nh-clean runs: once the symlink is gone, the auto/ entry is orphaned, nh
+  # removes it, and the GC frees the store paths.
+  systemd.services.nh-clean.serviceConfig.ExecStartPre = pkgs.writeShellScript "prune-iets-roots" ''
+    ${pkgs.findutils}/bin/find /home/ayaan_mirza/.cache/iets/roots \
+      -type l -mtime +7 -delete
+  '';
 
   programs.dconf.enable = true;
   programs.direnv.enable = true;
