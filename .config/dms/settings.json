@@ -282,7 +282,7 @@
   "mangoLayoutGapsOutOverride": 8,
   "touchpadMiddleEmulation": true,
   "touchpadNaturalScroll": false,
-  "calendarBackend": "dankcal",
+  "calendarBackend": "auto",
   "blurEnabled": true,
   "blurWallpaperOnOverview": true,
   "controlCenterWidgets": [
@@ -568,11 +568,31 @@
           "trayMaxVisibleItems": 6
         },
         "clipboard",
-        "cpuUsage",
         {
-          "id": "memUsage",
           "enabled": true,
-          "minimumWidth": true
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         "notificationButton",
         "battery",
@@ -739,11 +759,31 @@
           "trayMaxVisibleItems": 6
         },
         "clipboard",
-        "cpuUsage",
         {
-          "id": "memUsage",
           "enabled": true,
-          "minimumWidth": true
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "sysmon",
+          "enabled": true,
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         "notificationButton",
         "battery",
@@ -1024,7 +1064,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 48,
+  "configVersion": 49,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
