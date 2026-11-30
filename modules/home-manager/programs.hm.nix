@@ -22,6 +22,9 @@
 
     # Email
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.prospect-mail
+
+    # Download manager (browser extension + native host wired up in dotfiles/zen.nix)
+    inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.prism-download-manager
   ];
 
   # DankSearch, file search plugin that powers the DMS launcher results
