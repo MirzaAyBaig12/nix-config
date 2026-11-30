@@ -152,7 +152,7 @@ let
       impression # bootable drive creator
       parted
       sbctl
-      refind
+      efibootmgr
       libimobiledevice
       hplip
       system-config-printer
