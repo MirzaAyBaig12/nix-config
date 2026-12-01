@@ -79,7 +79,6 @@ let
 
     # Image editing and video production.
     creativeTools = [
-      gimp
       kdePackages.kdenlive
       loupe
     ];
