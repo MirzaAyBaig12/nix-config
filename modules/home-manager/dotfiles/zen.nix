@@ -9,20 +9,10 @@ let
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
     installation_mode = "force_installed";
   });
-
-  prism = inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.prism-download-manager;
-
-  prismNativeHost = pkgs.writeTextDir "lib/mozilla/native-messaging-hosts/dev.prism.host.json" (
-    builtins.toJSON {
-      name = "dev.prism.host";
-      description = "Prism Download Manager native messaging host";
-      path = "${prism.unwrapped}/usr/bin/prism-native-host";
-      type = "stdio";
-      allowed_extensions = [ "prism@prismdl.site" ];
-    }
-  );
 in
 {
+  imports = [ ./zen.css.nix ];
+
   programs.zen-browser = {
     enable = true;
 
@@ -34,22 +24,13 @@ in
       "vpn@proton.ch" = "proton-vpn-firefox-extension";
       "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}" = "violentmonkey";
       "{e9090647-32ff-48e4-9c3c-1361e8fd270e}" = "modern-for-wikipedia";
-      "prism@prismdl.site" = "prism-download-manager"; # Prism (signed AMO listing)
+      "prism@prismdl.site" = "prism-download-manager"; 
       "{0a3250b1-58e0-48cb-9383-428f5adc3dc1}" = "yang-addon";
     };
 
-    # Prism's native messaging host (examples/14-native-messaging.nix). The deb's
-    # postinst would drop this manifest in /usr/lib/mozilla, which NixOS doesn't
-    # have, so ship it declaratively. The host binary only needs libc (nix-ld).
-    nativeMessagingHosts = [ prismNativeHost ];
+    nativeMessagingHosts = [ pkgs.prismNativeHost ];
 
-    # Disable Firefox Accounts / Sync (removes "Sign in to Firefox" and locks
-    # identity.fxaccounts.enabled). Equivalent to the DisableFirefoxAccounts
-    # enterprise policy.
     policies.DisableFirefoxAccounts = true;
-
-    # Built-in Firefox password manager off (Proton Pass handles logins).
-    # PasswordManagerEnabled also hides about:logins and locks signon.rememberSignons.
     policies.PasswordManagerEnabled = false;
     policies.OfferToSaveLogins = false;
     profiles.default.settings = {
@@ -57,31 +38,25 @@ in
       "signon.generation.enabled" = false;
       "signon.management.page.breach-alerts.enabled" = false;
 
-      # Hide the minimize/maximize/close buttons (niri doesn't need them).
+      "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+
       "zen.view.experimental-no-window-controls" = true;
-      # Gap (px) between the page and the window edges. 0 = edge to edge; Zen's
-      # default is 8 and Zia follows this once set. Int, not string.
       "zen.theme.content-element-separation" = 12;
+      # Transparency off (it never showed anything on niri). acrylic-elements is Zia's
+      # "sidebar see-through" switch, so keep it off too.
+      "zen.widget.linux.transparency" = false;
+      "zen.theme.acrylic-elements" = false;
 
-      # Transparent browser UI (sidebar/toolbar) on Linux, pages stay opaque.
-      # allow_transparent_browser is what would let web content go see-through,
-      # so keep it off explicitly.
-      "zen.widget.linux.transparency" = true;
-      # Zia switches this off once ("sidebar see-through" off); force it on.
-      "zen.theme.acrylic-elements" = true;
+      # Catppuccin Mocha / Mauve: accent colour (Zia tints off --zen-primary-color too)
+      # and force the dark scheme (0 = dark, 1 = light, 2 = follow system).
+      "zen.theme.accent-color" = "#cba6f7";
+      "zen.view.window.scheme" = 0;
+
       "browser.tabs.allow_transparent_browser" = false;
-
-      # Search suggestions (Brave's suggest endpoint is wired in the engine below).
-      # Settings toggles: "Show search suggestions" + "...in private windows";
-      # urlbar.suggest.searches is what actually shows them in the address bar.
       "browser.search.suggest.enabled" = true;
       "browser.search.suggest.enabled.private" = true;
       "browser.urlbar.suggest.searches" = true;
 
-      # --- Zia (z1n-k/zia) ---
-      # Only the options you changed from Zia's defaults (the rest come from the
-      # flake's seeded defaults). Declared here, so toggling them in the Sine UI
-      # won't stick: this file wins on every launch.
       "zia.loading-bar.accent-color" = true;
       "zia.tabs.favicon-glow" = true;
       "zia.tabs.dim-asleep" = true;
@@ -89,54 +64,31 @@ in
       "zia.sidebar.space-label" = "list";
       "zia.spaces.collapse-icons" = true;
       "zia.window-buttons.hide" = true;
-      # Keep Zen's floating address bar for Ctrl+T / + New Tab instead of Zia's
-      # "real new tabs" (Zia then sets zen.urlbar.replace-newtab itself).
       "zia.newtab.real-tab" = false;
       "zia.newtab.search-engine" = false;
       "zia.newtab.focus-address-bar" = true;
 
-      # --- Nova UI ---
       "nova-enable-border" = true;
       "nova-appmenu-icons" = false;
       "nova-create-new-icons" = false;
       "nova-custom-font-text" = "";
     };
 
-    # Pin uBlock Origin + Proton Pass to the toolbar. Needs Zen to have been
-    # launched once (and closed) before the rebuild that applies this.
     profiles.default.extensionButtons."nav-bar" = [
       "uBlock0@raymondhill.net"
     ];
 
-    # Dim the empty/see-through page area (blank tabs show the window colour). Real
-    # pages paint opaque over this, so only blank/loading tabs get darker.
-    # Bump the alpha for darker, lower it for lighter.
-    profiles.default.userChrome = ''
-      #tabbrowser-tabbox #tabbrowser-tabpanels .browserSidebarContainer {
-        background-color: rgba(0, 0, 0, 0.2) !important;
-      }
-
-      /* Taller top toolbar strip (Zia defaults: toolbar 40px, address bar 31px). */
-      :root {
-        --zia-toolbar-height: 48px !important;
-        --zia-urlbar-height: 36px !important;
-      }
-    '';
-
-    # Sine mod manager (examples/20-sine-mods.nix). Mod IDs are the folder
-    # names under sineorg/store/mods.
     profiles.default.sine = {
       enable = true;
       mods = [
-        "zia" # z1n-k/zia
-        "nova" # Nova UI
-        "dialog-fix" # Dialog Fix
-        "3c8ebf69-1042-49b1-8f08-9178f9490659" # Better Music Bar
+        "zia"
+        "nova" 
+        "dialog-fix" 
+        "3c8ebf69-1042-49b1-8f08-9178f9490659" 
       ];
     };
 
-    # Brave Search as default (examples/06-search-engines.nix). Not a built-in
-    # engine, so it's defined as a custom one.
+    # Set Brave Search as default search engine
     profiles.default.search = {
       force = true;
       default = "brave";
