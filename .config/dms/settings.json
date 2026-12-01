@@ -654,7 +654,7 @@
       "hoverPopouts": false,
       "hoverPopoutDelay": 150,
       "attachToScreenEdge": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "islandFloating": false,
       "islandUseOverlayLayer": false,
       "islandHomeCompactTight": false,
@@ -845,7 +845,7 @@
       "hoverPopouts": false,
       "hoverPopoutDelay": 150,
       "attachToScreenEdge": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "islandFloating": false,
       "islandUseOverlayLayer": false,
       "islandHomeCompactTight": false,
@@ -1064,7 +1064,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 49,
+  "configVersion": 50,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
