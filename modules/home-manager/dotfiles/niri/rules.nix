@@ -70,6 +70,14 @@
       { matches = [ { app-id = "^chiaki-ng$"; } ]; open-maximized = true; }
       { matches = [ { app-id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"; } ]; opacity = 1.00; }
       { matches = [ { app-id = "^dev\\.duxlabs\\.files$"; title = "^(Open|Save|Select|Upload|Export|Import)"; } ]; open-floating = true; }
+
+      # "Download File" popups (e.g. Prism) -> small centered floating window
+      {
+        matches = [ { app-id = "^prism$"; title = "^Download File$"; } ];
+        open-floating = true;
+        default-column-width = { fixed = 600; };
+        default-window-height = { fixed = 445; };
+      }
     ];
   };
 }
