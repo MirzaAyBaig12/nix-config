@@ -297,6 +297,10 @@
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.yapfast;
                   mocktail = 
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.mocktail;
+
+                  # Firefox/Zen native messaging host for Prism (from the package's passthru).
+                  prismNativeHost =
+                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.prism-download-manager.nativeMessagingHost;
                 })
               ];
             })
