@@ -25,6 +25,7 @@
           "^chrome-.*__-Default$" 
           "chromium-browser" 
           "org.chromium.Chromium"
+          "org.gnome.Loupe"
         ];
         opacity = 1.0;
         background-effect.blur = false;
@@ -74,6 +75,12 @@
       # "Download File" popups (e.g. Prism) -> small centered floating window
       {
         matches = [ { app-id = "^prism$"; title = "^Download File$"; } ];
+        open-floating = true;
+        default-column-width = { fixed = 600; };
+        default-window-height = { fixed = 445; };
+      }
+      {
+        matches = [ { app-id = "^prism$"; title = "^Download Complete$"; } ];
         open-floating = true;
         default-column-width = { fixed = 600; };
         default-window-height = { fixed = 445; };
