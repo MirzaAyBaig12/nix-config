@@ -15,14 +15,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Lix source comes from my lix-source repo: its main only moves after CI has built
+    # that exact Lix and pushed it to lix.cachix.org, so locking it gives cache hits.
+    # `nix flake update lix-source` to take the latest cached Lix.
+    lix-source.url = "github:MirzaAyBaig12/lix-source";
+
+    # The module itself stays on my system (cheap to build); only its Lix source is
+    # taken from lix-source.
     lix-module = {
       url = "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz";
-      inputs.lix.follows = "lix";
-    };
-
-    lix = {
-      url = "https://git.lix.systems/lix-project/lix/archive/refs/heads/release-2.96.tar.gz";
-      flake = false;
+      inputs.lix.follows = "lix-source/lix";
+      inputs.nixpkgs.follows = "lix-source/nixpkgs";
     };
 
     iets.url = "github:numtide/iets";
@@ -214,8 +217,10 @@
 
             # Import NixOS modules.
 
-            # Lix Module & Overlay.
-            lix-module.nixosModules.default
+            # Lix Module & Overlay. Comes from lix-source (which wraps the
+            # upstream module and shadows `pkgs.lix` without the stale
+            # 2.96-vs-main version warning).
+            inputs.lix-source.nixosModules.default
 
             # iets.
             iets.nixosModules.default
