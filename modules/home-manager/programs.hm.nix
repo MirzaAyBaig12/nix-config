@@ -17,7 +17,6 @@
     # Gaming
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.hydra-launcher
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.sklauncher
-    inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.modrinth
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.ventoy
 
     # Email
