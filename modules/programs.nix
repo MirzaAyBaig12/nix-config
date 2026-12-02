@@ -131,7 +131,6 @@ let
       libsForQt5.qtstyleplugin-kvantum
       matugen
       ffmpeg
-      nil
       iloader # iOS sideloader (overlay in flake.nix), talks to usbmuxd, see modules/services.nix
       (python3.withPackages (ps: [ ps.pillow ]))
     ];
