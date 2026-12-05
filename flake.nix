@@ -93,6 +93,12 @@
 
     nix-ext-packages.url = "github:MirzaAyBaig12/nix-ext-packages";
 
+    # Prebuilt Proton forks for programs.steam.extraCompatPackages.
+    proton-nix = {
+      url = "github:akazdayo/proton-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     papirus-flake = {
       url = "github:MirzaAyBaig12/papirus-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -186,6 +192,9 @@
       nixosConfigurations = {
         Axiom = nixpkgs.lib.nixosSystem {
           specialArgs = {
+            # Prebuilt Proton forks (proton-nix), shared by NixOS and HM modules.
+            proton = inputs.proton-nix.packages.x86_64-linux;
+
             # Patched flake inputs.
             inputs = inputs // {
 
@@ -270,6 +279,7 @@
                 nix-ext-packages.homeManagerModules.browser-extensions
                 music2dap.homeManagerModules.music2dap
                 zen-browser.homeModules.beta
+                nix-ext-packages.homeManagerModules.hydra-rpc
               ];
             }
 
@@ -377,6 +387,17 @@
                   hplip = (prev.hplip.override { withQt5 = false; }).overrideAttrs (old: {
                     postInstall = (old.postInstall or "") + ''
                       rm -f $out/share/applications/hplip.desktop
+                    '';
+                  });
+                })
+
+                # ChatGPT: only claim codex:// so it stops advertising itself as a
+                # handler for http/https and office files (it was hijacking links).
+                (final: prev: {
+                  chatgpt = prev.chatgpt.overrideAttrs (old: {
+                    postInstall = (old.postInstall or "") + ''
+                      sed -i 's|^MimeType=.*|MimeType=x-scheme-handler/codex;|' \
+                        "$out/share/applications/chatgpt.desktop"
                     '';
                   });
                 })
