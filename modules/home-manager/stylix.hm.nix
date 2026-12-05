@@ -117,6 +117,7 @@ in
     gtk.icon.enable = false;
     chromium.enable = false;
     qt5ct.enable = false;
+    obs.enable = true;
     kvantum = {
       enable = true;
       flavor = "mocha";
