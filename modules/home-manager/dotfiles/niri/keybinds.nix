@@ -6,7 +6,6 @@
       "Alt+Ctrl+H" = { hotkey-overlay.title = "Keybinds Cheatsheet: Toggle"; action.spawn = [ "dms" "ipc" "call" "keybinds" "toggle" "niri" ]; };
       "Alt+Ctrl+L" = { hotkey-overlay.title = "Power Menu: Toggle"; allow-when-locked = true; action.spawn = [ "dms" "ipc" "call" "powermenu" "toggle" ]; };
       "Alt+Space" = { hotkey-overlay.title = "Spotlight Bar"; action.spawn = [ "dms" "ipc" "call" "spotlight-bar" "toggle" ]; };
-      "Ctrl+Alt+3" = { hotkey-overlay.title = "Quick Capture: Toggle Region Recording"; action.spawn = [ "dms" "ipc" "call" "quickCapture" "recordToggle" "region" ]; };
       "Ctrl+Alt+Delete" = { hotkey-overlay.title = "Task Manager"; action.spawn = [ "dms" "ipc" "call" "processlist" "focusOrToggle" ]; };
       "Ctrl+Shift+W" = { hotkey-overlay.title = "Rename Workspace"; action.spawn = [ "dms" "ipc" "call" "workspace-rename" "open" ]; };
       "Ctrl+XF86AudioLowerVolume" = { allow-when-locked = true; action.spawn = [ "dms" "ipc" "call" "mpris" "decrement" "3" ]; };

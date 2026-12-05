@@ -40,7 +40,7 @@
   # process, so keep its package installed for Xwayland applications.
   environment.systemPackages = with pkgs; [
     xwayland
-    xwayland-satellite 
+    xwayland-satellite
     xdg-desktop-portal-gnome # screencast/screenshot backend for niri (org.gnome.Mutter.ScreenCast)
   ];
   services.dbus.packages = with pkgs; [
@@ -69,7 +69,6 @@
       dankGifSearch.enable = true;
       emojiPicker.enable = true;
       modernClock.enable = true;
-      quickCapture.enable = true;
     };
 
     systemd = {
