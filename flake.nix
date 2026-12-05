@@ -251,9 +251,6 @@
             # Blip.
             blip.nixosModules.default
 
-            # nix-ext-packages.
-            nix-ext-packages.nixosModules.natsumi
-
             # Free Claude Code launchers and server service.
             inputs.fcc-nix.nixosModules.default
 
@@ -348,15 +345,23 @@
                     chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
                       nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.makeWrapper ];
 
-                      # Wrap the already-wrapped binary in postFixup
+                      # Wrap the already-wrapped binary in postFixup.
+                      # VA-API (iHD) is scoped to Chiaki only: no Intel media
+                      # driver is installed system-wide (it lowered FPS in
+                      # unrelated apps), so without this FFmpeg fails with
+                      # "Failed to create hwdevice context".
                       postFixup = (old.postFixup or "") + ''
                         wrapProgram "$out/bin/chiaki" \
                           --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
                           --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
+                          --set-default LIBVA_DRIVER_NAME iHD \
+                          --prefix LIBVA_DRIVERS_PATH : "${final.intel-media-driver}/lib/dri" \
                           --unset QT_STYLE_OVERRIDE
                         wrapProgram "$out/bin/chiaki-cli" \
                           --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
                           --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
+                          --set-default LIBVA_DRIVER_NAME iHD \
+                          --prefix LIBVA_DRIVERS_PATH : "${final.intel-media-driver}/lib/dri" \
                           --unset QT_STYLE_OVERRIDE
                       '';
                     });
@@ -395,9 +400,12 @@
                   });
                 })
 
-                # OBS: scope VA-API (iHD) to OBS only. Enabling intel-media-driver
-                # globally (hardware.graphics.extraPackages + LIBVA_DRIVER_NAME)
-                # lowered FPS in unrelated apps, so wrap just the OBS binary.
+                # OBS: scope the Intel media stack to OBS only. Enabling
+                # intel-media-driver globally (hardware.graphics.extraPackages +
+                # LIBVA_DRIVER_NAME) lowered FPS in unrelated apps, so wrap just
+                # the OBS binary. vpl-gpu-rt provides the oneVPL runtime that
+                # QuickSync (QSV) needs at runtime; without it OBS reports
+                # "Failed to initialize MFX ... MFX_ERR_NOT_FOUND".
                 (final: prev: {
                   obs-studio = prev.symlinkJoin {
                     name = "${prev.obs-studio.name}-vaapi";
@@ -406,7 +414,8 @@
                     postBuild = ''
                       wrapProgram "$out/bin/obs" \
                         --set-default LIBVA_DRIVER_NAME iHD \
-                        --prefix LIBVA_DRIVERS_PATH : "${prev.intel-media-driver}/lib/dri"
+                        --prefix LIBVA_DRIVERS_PATH : "${prev.intel-media-driver}/lib/dri" \
+                        --prefix ONEVPL_SEARCH_PATH : "${prev.vpl-gpu-rt}/lib"
                     '';
                     meta = prev.obs-studio.meta;
                     passthru = prev.obs-studio.passthru or { };
