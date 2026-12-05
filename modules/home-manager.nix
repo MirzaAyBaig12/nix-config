@@ -17,9 +17,11 @@
     users.ayaan_mirza = {
       imports = [
         # Repository modules
+        ./home-manager/hydra-rpc.nix
         ./home-manager/programs.hm.nix
         ./home-manager/stylix.hm.nix
         ./home-manager/services.hm.nix
+        ./home-manager/mime.config.nix
         ./home-manager/dms.config.nix
         ./home-manager/dotfiles/chromium.nix
         ./home-manager/dotfiles/fastfetch.nix
