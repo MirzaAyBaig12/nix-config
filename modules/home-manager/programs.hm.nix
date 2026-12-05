@@ -3,11 +3,11 @@
   lib,
   pkgs,
   inputs,
+  proton,
   ...
 }:
 
 let
-  proton = inputs.proton-nix.packages.${pkgs.stdenv.hostPlatform.system};
   steamCompatTools = {
     proton-ge-bin = proton.proton-ge-bin.steamcompattool;
     proton-cachyos-bin = proton.proton-cachyos-bin.steamcompattool;

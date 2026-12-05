@@ -3,6 +3,7 @@
   pkgs,
   lib,
   inputs,
+  proton,
   ...
 }:
 
@@ -275,6 +276,10 @@ in
     enable = true;
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
+    extraCompatPackages = [
+      proton.proton-ge-bin
+      proton.proton-cachyos-bin
+    ];
   };
 
   programs.gamemode.enable = true;
