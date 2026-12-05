@@ -25,6 +25,22 @@
       bindkey '^[OA' up-line-or-beginning-search
       bindkey '^[OB' down-line-or-beginning-search
 
+      # nh: auto-commit flake.lock when updating inputs (-u/--update/-U/--update-input).
+      nh() {
+        local arg wants_update=0 has_commit=0
+        for arg in "$@"; do
+          case "$arg" in
+            -u|--update|-U|--update-input|--update-input=*) wants_update=1 ;;
+            --commit-lock-file) has_commit=1 ;;
+          esac
+        done
+        if (( wants_update && ! has_commit )); then
+          command nh "$@" --commit-lock-file
+        else
+          command nh "$@"
+        fi
+      }
+
       fastfetch -c ~/.config/fastfetch/compact-config.jsonc
       export PATH="$HOME/.local/bin:$PATH"
       export PATH="$HOME/.npm-global/bin:$PATH"
