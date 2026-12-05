@@ -1,3 +1,8 @@
+# programs.hydra-rpc -- Discord Rich Presence for Hydra/Wine/UMU games.
+#
+# Yapfast (or any arRPC-capable client) exposes the Discord IPC socket at
+# $XDG_RUNTIME_DIR/discord-ipc-0, so hydra-rpc talks to it directly; no
+# separate arRPC server is needed.
 {
   config,
   lib,
@@ -12,8 +17,8 @@ let
   # hydra-rpc's `blocklist` REPLACES its built-in list (config keys are merged
   # with `dict.update`), so mirror DEFAULT_CONFIG's entries here and extend
   # them. Unity ships a crash handler next to every player build; Discord's
-  # detectable DB maps `unitycrashhandler64.exe` to an unrelated app ("Spellcraft"),
-  # which otherwise shows up as the game that is running.
+  # detectable DB maps `unitycrashhandler64.exe` to an unrelated app
+  # ("Spellcraft"), which otherwise shows up as the game that is running.
   defaultBlocklist = [
     "winedevice.exe"
     "services.exe"
@@ -72,6 +77,35 @@ in
       '';
     };
 
+    overrides = lib.mkOption {
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            id = lib.mkOption {
+              type = lib.types.str;
+              description = "Discord application ID (all-digit snowflake).";
+            };
+            name = lib.mkOption {
+              type = lib.types.str;
+              description = "Game name shown in Discord.";
+            };
+          };
+        }
+      );
+      default = { };
+      example = {
+        "frickbears3.exe" = {
+          id = "1565578280424308866";
+          name = "Five Nights at Frickbear's 3";
+        };
+      };
+      description = ''
+        Map executable names (case-insensitive) to Discord application IDs.
+        Use this for games missing from Discord's detectable database, or whose
+        executables are not listed there.
+      '';
+    };
+
     settings = lib.mkOption {
       type = lib.types.attrsOf lib.types.anything;
       default = { };
@@ -89,20 +123,22 @@ in
   config = lib.mkIf cfg.enable {
     home.packages = [ cfg.package ];
 
-    # Yapfast exposes the Discord IPC socket at $XDG_RUNTIME_DIR/discord-ipc-0,
-    # so hydra-rpc talks to it directly (no separate arRPC server).
     xdg.configFile."hydra-rpc/config.json".text = builtins.toJSON (
       lib.recursiveUpdate {
         config_version = 1;
         hydra_only = cfg.hydraOnly;
         blocklist = cfg.blocklist;
+        overrides = cfg.overrides;
       } cfg.settings
     );
 
-    # The watcher does not need a display, so it can start with the user
-    # manager and reconnect when Yapfast comes up later.
     systemd.user.services.hydra-rpc = {
-      Unit.Description = "Discord Rich Presence for Hydra/Wine games";
+      Unit = {
+        Description = "Discord Rich Presence for Hydra/Wine games";
+        # Restart whenever the generated config changes (blocklist, override,
+        # setting, etc.), so a switch picks it up immediately.
+        X-Restart-Triggers = [ config.xdg.configFile."hydra-rpc/config.json".source ];
+      };
       Service = {
         ExecStart = "${cfg.package}/bin/hydra-rpc";
         Restart = "on-failure";
