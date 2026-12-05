@@ -67,9 +67,6 @@ in
     fi
   '';
 
-  # Discord Rich Presence for Hydra/Wine games (see hydra-rpc.hm.nix)
-  programs.hydra-rpc.enable = true;
-
   # DankSearch, file search plugin that powers the DMS launcher results
   programs.dsearch.enable = true;
 
