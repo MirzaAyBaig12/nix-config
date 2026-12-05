@@ -1,14 +1,15 @@
-{ 
-  inputs, 
+{
+  inputs,
   pkgs,
-  ... 
+  proton,
+  ...
 }:
 
 {
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = { inherit inputs proton; };
     # Existing files that collide with HM-managed ones get moved to `<file>.bak`;
     # overwriteBackup lets a new backup replace a stale .bak instead of erroring.
     backupFileExtension = "bak";
