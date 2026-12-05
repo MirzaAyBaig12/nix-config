@@ -10,7 +10,8 @@
 let
   steamCompatTools = {
     proton-ge-bin = proton.proton-ge-bin.steamcompattool;
-    proton-cachyos-bin = proton.proton-cachyos-bin.steamcompattool;
+    proton-cachyos-bin = proton.proton-cachyos-v3-bin.steamcompattool;
+    proton-wineland-bin = proton.proton-wineland-v3-bin.steamcompattool;
   };
 in
 {
@@ -22,7 +23,7 @@ in
     # GTK and Qt theme configuration
     qt6Packages.qt6ct
     libsForQt5.qt5ct
-    
+
     # Gaming
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.hydra-launcher
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.sklauncher
