@@ -202,11 +202,9 @@
               dux-gop = inputs.dux-gop // {
                 packages = inputs.dux-gop.packages // {
                   x86_64-linux = inputs.dux-gop.packages.x86_64-linux // {
-                    default =
-                      inputs.dux-gop.packages.x86_64-linux.default.overrideAttrs
-                        (old: {
-                          doCheck = false;
-                        });
+                    default = inputs.dux-gop.packages.x86_64-linux.default.overrideAttrs (old: {
+                      doCheck = false;
+                    });
                   };
                 };
               };
@@ -296,22 +294,16 @@
                   bibata-material-cursor =
                     inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.bibata-material-cursor;
 
-                  elixiroffice =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.elixiroffice;
+                  elixiroffice = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.elixiroffice;
 
-                  iloader =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.iloader;
+                  iloader = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.iloader;
 
-                  ladybird =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.ladybird;
+                  ladybird = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.ladybird;
 
-                  prospect-mail =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.prospect-mail;
+                  prospect-mail = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.prospect-mail;
 
-                  yapfast =
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.yapfast;
-                  mocktail = 
-                    inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.mocktail;
+                  yapfast = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.yapfast;
+                  mocktail = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.mocktail;
 
                   # Firefox/Zen native messaging host for Prism (from the package's passthru).
                   prismNativeHost =
@@ -326,19 +318,19 @@
 
                 # Catppuccin Kvantum rounding.
                 (final: prev: {
-                  catppuccin-kvantum =
-                    prev.catppuccin-kvantum.overrideAttrs (old: {
-                      postInstall = (old.postInstall or "") + ''
-                        for config in "$out"/share/Kvantum/catppuccin-*/*.kvconfig; do
-                          sed -i '/^\[PanelButtonCommand\]$/a frame.expansion=16' "$config"
-                          sed -i '/^\[Menu\]$/a frame.expansion=16' "$config"
-                        done
-                      '';
-                    });
+                  catppuccin-kvantum = prev.catppuccin-kvantum.overrideAttrs (old: {
+                    postInstall = (old.postInstall or "") + ''
+                      for config in "$out"/share/Kvantum/catppuccin-*/*.kvconfig; do
+                        sed -i '/^\[PanelButtonCommand\]$/a frame.expansion=16' "$config"
+                        sed -i '/^\[Menu\]$/a frame.expansion=16' "$config"
+                      done
+                    '';
+                  });
                 })
 
                 # Chiaki-NG fixes.
-                (final: prev:
+                (
+                  final: prev:
                   let
                     comodoDvIntermediate = final.fetchurl {
                       url = "http://crt.comodoca.com/COMODORSADomainValidationSecureServerCA.crt";
@@ -346,38 +338,39 @@
                     };
 
                     chiakiCaBundle =
-                      final.runCommand "chiaki-ca-bundle.crt"
-                        { nativeBuildInputs = [ final.openssl ]; }
+                      final.runCommand "chiaki-ca-bundle.crt" { nativeBuildInputs = [ final.openssl ]; }
                         ''
                           cat ${final.cacert}/etc/ssl/certs/ca-bundle.crt > $out
                           openssl x509 -inform DER -in ${comodoDvIntermediate} >> $out
                         '';
                   in
                   {
-                    chiaki-ng =
-                      prev.chiaki-ng.overrideAttrs (old: {
-                        nativeBuildInputs =
-                          (old.nativeBuildInputs or [ ])
-                          ++ [ final.makeWrapper ];
+                    chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
+                      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.makeWrapper ];
 
-                        # Wrap the already-wrapped binary in postFixup
-                        postFixup = (old.postFixup or "") + ''
-                          wrapProgram "$out/bin/chiaki" \
-                            --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
-                            --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
-                            --unset QT_STYLE_OVERRIDE
-                          wrapProgram "$out/bin/chiaki-cli" \
-                            --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
-                            --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
-                            --unset QT_STYLE_OVERRIDE
-                        '';
-                      });
-                  })
+                      # Wrap the already-wrapped binary in postFixup
+                      postFixup = (old.postFixup or "") + ''
+                        wrapProgram "$out/bin/chiaki" \
+                          --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
+                          --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
+                          --unset QT_STYLE_OVERRIDE
+                        wrapProgram "$out/bin/chiaki-cli" \
+                          --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
+                          --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
+                          --unset QT_STYLE_OVERRIDE
+                      '';
+                    });
+                  }
+                )
 
                 # khal.
                 (final: prev: {
                   khal = prev.khal.overrideAttrs (old: {
-                    outputs = [ "out" "dist" "doc" ];
+                    outputs = [
+                      "out"
+                      "dist"
+                      "doc"
+                    ];
                     sphinxBuilders = [ "html" ];
                   });
                 })
@@ -400,6 +393,24 @@
                         "$out/share/applications/chatgpt.desktop"
                     '';
                   });
+                })
+
+                # OBS: scope VA-API (iHD) to OBS only. Enabling intel-media-driver
+                # globally (hardware.graphics.extraPackages + LIBVA_DRIVER_NAME)
+                # lowered FPS in unrelated apps, so wrap just the OBS binary.
+                (final: prev: {
+                  obs-studio = prev.symlinkJoin {
+                    name = "${prev.obs-studio.name}-vaapi";
+                    paths = [ prev.obs-studio ];
+                    nativeBuildInputs = [ prev.makeWrapper ];
+                    postBuild = ''
+                      wrapProgram "$out/bin/obs" \
+                        --set-default LIBVA_DRIVER_NAME iHD \
+                        --prefix LIBVA_DRIVERS_PATH : "${prev.intel-media-driver}/lib/dri"
+                    '';
+                    meta = prev.obs-studio.meta;
+                    passthru = prev.obs-studio.passthru or { };
+                  };
                 })
 
                 # udiskie.
@@ -427,9 +438,10 @@
                 # Claude Desktop.
                 (final: prev: {
                   claude-desktop =
-                    inputs.llm-agents.packages.${final.stdenv.hostPlatform.system}.claude-desktop.override {
-                      commandLineArgs = "--password-store=gnome-libsecret";
-                    };
+                    inputs.llm-agents.packages.${final.stdenv.hostPlatform.system}.claude-desktop.override
+                      {
+                        commandLineArgs = "--password-store=gnome-libsecret";
+                      };
                 })
 
                 niri-flake.overlays.niri
@@ -439,8 +451,7 @@
                   ungoogled-chromium =
                     config.home-manager.users.ayaan_mirza.programs.ungoogled-chromium.extensions.wrapped;
 
-                  helium =
-                    inputs.helium.packages.${prev.stdenv.hostPlatform.system}.default;
+                  helium = inputs.helium.packages.${prev.stdenv.hostPlatform.system}.default;
                 })
 
                 # Papirus from upstream master (folder colour is set where the
@@ -451,8 +462,7 @@
 
             # Generation revision.
             {
-              system.configurationRevision =
-                self.rev or self.dirtyRev or "dirty";
+              system.configurationRevision = self.rev or self.dirtyRev or "dirty";
             }
 
             # Insecure packages.
