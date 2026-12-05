@@ -29,7 +29,7 @@ let
       sassc
       python3
       python3Packages.pip
-      python3Packages.virtualenv      
+      python3Packages.virtualenv
       zed-editor
       sourcegit
       flutter
@@ -82,6 +82,7 @@ let
     creativeTools = [
       kdePackages.kdenlive
       loupe
+      obs-studio
     ];
 
     # Games, compatibility tools, and their runtime support.
@@ -187,7 +188,7 @@ let
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2-desktop
-      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex  
+      inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.codex
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi
     ];
   };
@@ -210,7 +211,6 @@ in
     ++ appPackages.externalApps
     ++ appPackages.aiAgents;
 
-    
   services.cpak.enable = true;
 
   # Shell and desktop utilities.
@@ -259,8 +259,7 @@ in
     wants = [ "rtkit-daemon.service" ];
   };
 
-  virtualisation.containers.containersConf.settings.engine.image_copy_tmp_dir =
-    lib.mkForce "/tmp";
+  virtualisation.containers.containersConf.settings.engine.image_copy_tmp_dir = lib.mkForce "/tmp";
 
   system.userActivationScripts.winpodxConfig = ''
     cfg="$HOME/.config/winpodx/winpodx.toml"
