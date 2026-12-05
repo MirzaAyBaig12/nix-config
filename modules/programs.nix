@@ -82,7 +82,6 @@ let
     creativeTools = [
       kdePackages.kdenlive
       loupe
-      obs-studio
     ];
 
     # Games, compatibility tools, and their runtime support.
@@ -277,21 +276,12 @@ in
     dedicatedServer.openFirewall = true;
     extraCompatPackages = [
       proton.proton-ge-bin
-      proton.proton-cachyos-bin
+      proton.proton-cachyos-v3-bin
+      proton.proton-wineland-v3-bin
     ];
   };
 
   programs.gamemode.enable = true;
-
-  # Browsers.
-  # LibreWolf is configured through programs.natsumi.
-  programs.natsumi = {
-    enable = false;
-    browser = "librewolf";
-    homeDirectory = "/home/ayaan_mirza";
-    profile = "f4jwAmgv.Profile 1";
-    librewolf.DarkModeFix = true;
-  };
 
   # App compatibility and desktop integrations.
   programs.appimage = {
