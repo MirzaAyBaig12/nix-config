@@ -21,9 +21,7 @@
     NIXOS_INSTALL_BOOTLOADER = "true";
     QT_QPA_PLATFORMTHEME = lib.mkForce "qt5ct";
     NIXOS_OZONE_WL = "1"; # Force apps to use Wayland (who even uses x11 now bruh)
-    LD_LIBRARY_PATH = lib.mkForce (
-      "/etc/sane-libs:${pkgs.icu}/lib"
-    );
+    LD_LIBRARY_PATH = lib.mkForce ("/etc/sane-libs:${pkgs.icu}/lib");
   };
 
   # Graphical and user session environment
@@ -36,7 +34,11 @@
       "/home/ayaan_mirza/.local/bin"
     ];
     XDG_DATA_DIRS = [ "/run/current-system/sw/share" ];
-    LIBVA_DRIVER_NAME = "iHD";
+    # Proton-CachyOS built-in Discord RPC bridge (off by default)
+    PROTON_DISCORD_BRIDGE = "1";
+    # Force Proton's Wine Wayland driver instead of XWayland. Proton only
+    # enables it when WAYLAND_DISPLAY is present, which the niri session sets.
+    PROTON_ENABLE_WAYLAND = "1";
   };
 
   # GStreamer plugins from systemPackages (base, bad/va, pipewire) live in
@@ -48,22 +50,8 @@
 
   environment.systemPackages = [
     pkgs.exfatprogs
-    pkgs.gpu-screen-recorder-ui # frontend for gpu-screen-recorder
     pkgs.age
   ];
-  
-
-  # GPU Screen Recorder: installs the CLI and sets up the capability wrapper it
-  # needs for KMS/Wayland capture (VA-API encoding on the Iris Xe)
-  programs.gpu-screen-recorder.enable = true;
-
-  # VA-API driver for the Iris Xe. LIBVA_DRIVER_NAME=iHD above points at this,
-  # without it vaInitialize fails and gpu-screen-recorder can't encode h264
-  # (shows up as exit codes 52-54 / "recording ended unexpectedly" in DMS plugins)
-  hardware.graphics = {
-    enable = true;
-    extraPackages = [ pkgs.intel-media-driver ];
-  };
 
   # Data partitions and mounts
   fileSystems."/mnt/nvme0n1p7" = {
@@ -203,9 +191,19 @@
       config.age.secrets.proton-vpn.path
     ];
     profiles.telus = {
-      connection = { id = "TELUS5457"; type = "wifi"; autoconnect = "true"; };
-      wifi = { ssid = "TELUS5457"; mode = "infrastructure"; };
-      wifi-security = { key-mgmt = "wpa-psk"; psk = "$TELUS_PSK"; };
+      connection = {
+        id = "TELUS5457";
+        type = "wifi";
+        autoconnect = "true";
+      };
+      wifi = {
+        ssid = "TELUS5457";
+        mode = "infrastructure";
+      };
+      wifi-security = {
+        key-mgmt = "wpa-psk";
+        psk = "$TELUS_PSK";
+      };
       ipv4.method = "auto";
       ipv6.method = "auto";
     };
@@ -266,7 +264,10 @@
       };
     };
   };
-  networking.firewall.allowedTCPPorts = [ 9295 53317 ]; # 53317: LocalSend
+  networking.firewall.allowedTCPPorts = [
+    9295
+    53317
+  ]; # 53317: LocalSend
   networking.firewall.allowedUDPPorts = [
     987
     9295
