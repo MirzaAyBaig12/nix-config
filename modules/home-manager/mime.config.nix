@@ -5,7 +5,7 @@
 
 let
   # .desktop IDs, matching the Default Apps panel.
-  zen = "zen-beta.desktop";
+  zen = "zen-twilight.desktop";
   thunderbird = "thunderbird.desktop";
   maps = "org.gnome.Maps.desktop";
   files = "dev.duxlabs.files.desktop"; # file manager + archive manager
