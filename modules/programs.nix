@@ -57,6 +57,7 @@ let
       telegram-desktop
       yapfast # Discord/Matrix client (nix-ext-packages overlay, nightly prerelease)
       thunderbird # stable channel
+      convey
     ];
 
     # Audio and video playback.
@@ -122,7 +123,6 @@ let
       baobab
       gnome-system-monitor
       gh
-      gsettings-desktop-schemas
       glib
       libnotify
       espeak
