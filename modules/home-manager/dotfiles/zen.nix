@@ -122,12 +122,12 @@ in
     };
   };
 
-  xdg.dataFile."applications/zen-beta.desktop".source =
-    pkgs.runCommand "zen-beta.desktop" { } ''
+  xdg.dataFile."applications/zen-twilight.desktop".source =
+    pkgs.runCommand "zen-twilight.desktop" { } ''
       sed \
-        -e 's/^Name=Zen Browser (Beta)$/Name=Zen Browser/' \
+        -e 's/^Name=Zen Browser (Twilight)$/Name=Zen Browser/' \
         -e 's|^Icon=.*$|Icon=${config.home.homeDirectory}/nix-config/.config/misc/icons/zen.png|' \
-        ${config.programs.zen-browser.finalPackage}/share/applications/zen-beta.desktop > $out
+        ${config.programs.zen-browser.finalPackage}/share/applications/zen-twilight.desktop > $out
 
       grep -q '^Name=Zen Browser$' $out
       grep -Fq 'Icon=/home/ayaan_mirza/nix-config/.config/misc/icons/zen.png' $out
