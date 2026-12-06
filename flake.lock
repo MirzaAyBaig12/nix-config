@@ -365,11 +365,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796012303,
-        "narHash": "sha256-Qw9Bq2wvHm9avPg/DOFlAi5w12wpe0rfq6307LZf72k=",
+        "lastModified": 1796528592,
+        "narHash": "sha256-pmGfGtW04UczSCh4mQKQMULbVR+lDTJ2WG252MIAkEs=",
         "owner": "duxlabs-dev",
         "repo": "dux-qt-base",
-        "rev": "f6514dfab2bdeb4d71e53f70431af3f55288e9de",
+        "rev": "fd3f447a053e46a7ba52ac662e4f997c6ffe579f",
         "type": "github"
       },
       "original": {
@@ -1120,11 +1120,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796497664,
-        "narHash": "sha256-bHUQgJr/um9o1QmATjBYJE1htHHzHSOt4+7x3Pbjba0=",
+        "lastModified": 1796522273,
+        "narHash": "sha256-toeUF0C7vyUt2aANPzf2nGePHS/e3INl1nVVXjU8llI=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "884d722970f198a6ba6b2ea4b964093ac6170ea4",
+        "rev": "719fd5eff0e70d7bfea50c0a3ff96ac261836876",
         "type": "github"
       },
       "original": {
@@ -1384,11 +1384,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796519444,
-        "narHash": "sha256-mPXjWYWuWKwe4k7I4SuZZrjIZ1+JRryxOTePmY8QSNA=",
+        "lastModified": 1796527614,
+        "narHash": "sha256-kCszbDA29QGRDP/u8ZlqJN1ZhYjZ4r/k/3bzuvYlsDE=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "114f4d16a9a927d589b731e866e875ab87df80e7",
+        "rev": "68f78ef3ab15864e5e5f5b3f97f932e88e2e05ac",
         "type": "github"
       },
       "original": {
