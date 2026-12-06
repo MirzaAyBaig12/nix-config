@@ -42,6 +42,9 @@
     xwayland
     xwayland-satellite
     xdg-desktop-portal-gnome # screencast/screenshot backend for niri (org.gnome.Mutter.ScreenCast)
+    gsettings-desktop-schemas
+    gnome-online-accounts
+    gnome-control-center
   ];
   services.dbus.packages = with pkgs; [
     gnome-control-center
