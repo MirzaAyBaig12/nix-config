@@ -69,6 +69,8 @@
       { matches = [ { app-id = "^openscreen$"; } ]; border.enable = false; focus-ring.enable = false; }
       { matches = [ { app-id = "^hydralauncher$"; } ]; open-maximized = true; }
       { matches = [ { app-id = "^chiaki-ng$"; } ]; open-maximized = true; }
+      # All Steam games (steam_app_<id>) always open fullscreen
+      { matches = [ { app-id = "^steam_app_\\d+$"; } ]; open-fullscreen = true; }
       { matches = [ { app-id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"; } ]; opacity = 1.00; }
       { matches = [ { app-id = "^dev\\.duxlabs\\.files$"; title = "^(Open|Save|Select|Upload|Export|Import)"; } ]; open-floating = true; }
 
