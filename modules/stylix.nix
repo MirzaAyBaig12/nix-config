@@ -53,12 +53,12 @@ in
     # Font families
     fonts = {
       sansSerif = {
-        package = pkgs.dejavu_fonts;
-        name = "Sans";
+        package = pkgs.noto-fonts;
+        name = "Noto Sans";
       };
       serif = {
-        package = pkgs.dejavu_fonts;
-        name = "Sans";
+        package = pkgs.noto-fonts;
+        name = "Noto Serif";
       };
       monospace = {
         package = pkgs.dejavu_fonts;
