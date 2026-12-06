@@ -114,5 +114,31 @@
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
   ];
+
+  # DejaVu Sans and Unifont Upper both ship monochrome emoji glyphs, and
+  # fontconfig prefers them over Noto Color Emoji for sans-serif. That's why
+  # emoji render as tiny black/white glyphs in Electron/Chromium apps (Teams,
+  # Claude, ...). Strip the emoji block from their charsets so fallback lands on
+  # Noto Color Emoji. Normal text (digits, punctuation, symbols) is unaffected.
+  fonts.fontconfig.localConf = ''
+    <match target="scan">
+      <test name="family" compare="contains"><string>DejaVu</string></test>
+      <edit name="charset" mode="assign">
+        <minus>
+          <name>charset</name>
+          <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
+        </minus>
+      </edit>
+    </match>
+    <match target="scan">
+      <test name="family"><string>Unifont Upper</string></test>
+      <edit name="charset" mode="assign">
+        <minus>
+          <name>charset</name>
+          <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
+        </minus>
+      </edit>
+    </match>
+  '';
   };
 }
