@@ -87,6 +87,7 @@ let
     # Games, compatibility tools, and their runtime support.
     gaming = [
       gamemode
+      mangohud
       winetricks
       bottles
       protonplus
@@ -282,6 +283,7 @@ in
   };
 
   programs.gamemode.enable = true;
+  programs.gamescope.enable = true;
 
   # App compatibility and desktop integrations.
   programs.appimage = {
