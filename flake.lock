@@ -365,11 +365,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796570488,
-        "narHash": "sha256-/Kl+U7/pMdfrF+zv2tdAxyIZAA47qZqOZtnTRYBK7mE=",
+        "lastModified": 1796616512,
+        "narHash": "sha256-4zj8QoPHKmbtkCKue+WOYVXeGo24o3bLEr96LzAxdiw=",
         "owner": "duxlabs-dev",
         "repo": "dux-plugin-registry",
-        "rev": "a366fd0c369e1c32ba1ef89e97aa0a8e760a3041",
+        "rev": "f845a29fabb365ce7e01eee9142904ea9b949190",
         "type": "github"
       },
       "original": {
@@ -737,11 +737,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796531898,
-        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -906,11 +906,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796539101,
-        "narHash": "sha256-GdbvJgIiMohnFfsPAjgdZemY50qJgypTSupd6pDVfns=",
+        "lastModified": 1796604418,
+        "narHash": "sha256-1zBbc8D1ZU+CZdwH2yO8e3rYrkAj2EnI3JDThr9qYpU=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "08b7e31f36a9e1edbbe03075e53bf384193cb41d",
+        "rev": "3d1aa2959243879016500dbbb65276a96a1f0155",
         "type": "github"
       },
       "original": {
@@ -1080,11 +1080,11 @@
         "nixpkgs": "nixpkgs_12"
       },
       "locked": {
-        "lastModified": 1796593607,
-        "narHash": "sha256-XxFPLoV/ETKg21QQRTt9fTQEeAh2tyawJA9vjlhwrVI=",
+        "lastModified": 1796620236,
+        "narHash": "sha256-0Ea6X+Pb0M4HWhAjvnoRfEsbPRYPGGvtGOH/eSOpNnE=",
         "owner": "MirzaAyBaig12",
         "repo": "nix-ext-packages",
-        "rev": "9203fdf30cfe541866cbf27428b505145c9d4e9a",
+        "rev": "cec40da0a5163c2ef5bcc042775b63c18aaaeea4",
         "type": "github"
       },
       "original": {
@@ -1139,11 +1139,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1796582903,
-        "narHash": "sha256-D5w/BvYUCb0UeVFkVhcIh9RCmZYTqy8A205Pc0+Wwsg=",
+        "lastModified": 1796605578,
+        "narHash": "sha256-0Dp+AbGBVfrMje5TCYyfMOIQGVPCdTHp095FdQcy38A=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "2b66911b3fb51454a24ae8d345caab6331250a73",
+        "rev": "39b57e5a10e2b808c84459c1091fc0935e0aec53",
         "type": "github"
       },
       "original": {
@@ -1334,11 +1334,11 @@
     },
     "nixpkgs_5": {
       "locked": {
-        "lastModified": 1796369363,
-        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
+        "lastModified": 1796497007,
+        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
         "type": "github"
       },
       "original": {
@@ -1419,11 +1419,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796596033,
-        "narHash": "sha256-lki3MSQ+FpZcDrvD94p3nObNvuQoLq9ROVbeaJnkkjk=",
+        "lastModified": 1796620287,
+        "narHash": "sha256-mglWm58jkQ4DBqZAcT4c/N/2Eylu0nQIcqx7rJmalKw=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "197c3c7cda2f12750bbbf79360de79e1d817c48d",
+        "rev": "cf9208cb5a29a2278fdeedd886b110acf57c94e4",
         "type": "github"
       },
       "original": {
@@ -1524,11 +1524,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796224371,
-        "narHash": "sha256-g+wZs3tzrraM1zybUJ4aAPMgicXVLVz64XJ3RAK/Sk0=",
+        "lastModified": 1796603136,
+        "narHash": "sha256-wfH44WiJvFP04KvaS/Md+UMZ1j1F17T5rJa+EPtWT8k=",
         "owner": "akazdayo",
         "repo": "proton-nix",
-        "rev": "1c7d1d55f457029633a2b09f4277a837047f47d6",
+        "rev": "7447a8ed4c1b494520b2bfecc991b3abcfea6fdc",
         "type": "github"
       },
       "original": {
