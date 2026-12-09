@@ -12,6 +12,7 @@
 
   xdg.configFile."ghostty/config".text = ''
     # Font Configuration
+    font-family = "CommitMono Nerd Font"
     font-size = 12
 
     # Window Configuration
