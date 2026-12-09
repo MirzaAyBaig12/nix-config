@@ -113,6 +113,8 @@
     noto-fonts
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+    nerd-fonts.commit-mono
+    inter
   ];
 
   # DejaVu Sans and Unifont Upper both ship monochrome emoji glyphs, and
@@ -120,25 +122,35 @@
   # emoji render as tiny black/white glyphs in Electron/Chromium apps (Teams,
   # Claude, ...). Strip the emoji block from their charsets so fallback lands on
   # Noto Color Emoji. Normal text (digits, punctuation, symbols) is unaffected.
+  #
+  # NOTE: localConf is written to /etc/fonts/local.conf as-is (no wrapper), so it
+  # has to be a complete XML document with a single <fontconfig> root. Two bare
+  # <match> blocks = "junk after document element" and the 2nd rule gets dropped
+  # (apps that rescan fonts at runtime, like the FHS-wrapped Claude Desktop, then
+  # fall back to Unifont's flat mono emoji).
   fonts.fontconfig.localConf = ''
-    <match target="scan">
-      <test name="family" compare="contains"><string>DejaVu</string></test>
-      <edit name="charset" mode="assign">
-        <minus>
-          <name>charset</name>
-          <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
-        </minus>
-      </edit>
-    </match>
-    <match target="scan">
-      <test name="family"><string>Unifont Upper</string></test>
-      <edit name="charset" mode="assign">
-        <minus>
-          <name>charset</name>
-          <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
-        </minus>
-      </edit>
-    </match>
+    <?xml version="1.0"?>
+    <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+    <fontconfig>
+      <match target="scan">
+        <test name="family" compare="contains"><string>DejaVu</string></test>
+        <edit name="charset" mode="assign">
+          <minus>
+            <name>charset</name>
+            <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
+          </minus>
+        </edit>
+      </match>
+      <match target="scan">
+        <test name="family"><string>Unifont Upper</string></test>
+        <edit name="charset" mode="assign">
+          <minus>
+            <name>charset</name>
+            <charset><range><int>0x1f000</int><int>0x1faff</int></range></charset>
+          </minus>
+        </edit>
+      </match>
+    </fontconfig>
   '';
   };
 }
