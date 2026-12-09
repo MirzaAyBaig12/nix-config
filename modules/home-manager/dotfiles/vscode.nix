@@ -224,6 +224,10 @@ in
         "window.titleBarStyle" = "custom";
         "window.zoomLevel" = 1;
 
+        # CommitMono for the editor + integrated terminal
+        "editor.fontFamily" = "'CommitMono Nerd Font', monospace";
+        "terminal.integrated.fontFamily" = "'CommitMono Nerd Font', monospace";
+
         # catppuccin.accentColor and workbench.colorTheme are NOT set here
         # anymore — the module below writes those two exact keys itself
         # (accent = "mauve", flavor = "mocha", matching what I had typed
