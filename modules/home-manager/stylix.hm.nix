@@ -147,16 +147,16 @@ in
 
     fonts = {
       sansSerif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Sans";
+        package = pkgs.inter;
+        name = "Inter Display Medium";
       };
       serif = {
-        package = pkgs.noto-fonts;
-        name = "Noto Serif";
+        package = pkgs.inter;
+        name = "Inter Display Medium";
       };
       monospace = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans Mono";
+        package = pkgs.nerd-fonts.commit-mono;
+        name = "CommitMono Nerd Font";
       };
       emoji = {
         package = pkgs.noto-fonts-color-emoji;
@@ -490,7 +490,7 @@ in
         icon_theme=Papirus-Dark
         standard_dialogs=default
         style=kvantum
-        font="DejaVu Sans,11,-1,5,50,0,0,0,0,0"
+        font="Inter Display Medium,11,-1,5,50,0,0,0,0,0"
       '';
       force = true;
     };
@@ -502,7 +502,7 @@ in
         icon_theme=Papirus-Dark
         standard_dialogs=default
         style=kvantum
-        font="DejaVu Sans,11,-1,5,50,0,0,0,0,0"
+        font="Inter Display Medium,11,-1,5,50,0,0,0,0,0"
       '';
       force = true;
     };
