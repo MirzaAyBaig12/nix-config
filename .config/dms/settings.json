@@ -167,10 +167,10 @@
   "clockFormat": "24h",
   "blurBorderColor": "primary",
   "useAutoLocation": true,
-  "fontFamily": "Inter",
+  "fontFamily": "Inter Display Medium",
   "fontScale": 1.05,
   "lockScreenShowPowerActions": true,
-  "lockScreenFontFamily": "Noto Kufi Arabic",
+  "lockScreenFontFamily": "",
   "powerMenuActions": [
     "reboot",
     "logout",
