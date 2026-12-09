@@ -279,6 +279,7 @@
                 music2dap.homeManagerModules.music2dap
                 zen-browser.homeModules.twilight
                 nix-ext-packages.homeManagerModules.hydra-rpc
+                nix-ext-packages.homeManagerModules.nix-rpc
               ];
             }
 
