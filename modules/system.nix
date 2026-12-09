@@ -34,11 +34,6 @@
       "/home/ayaan_mirza/.local/bin"
     ];
     XDG_DATA_DIRS = [ "/run/current-system/sw/share" ];
-    # Proton-CachyOS built-in Discord RPC bridge (off by default)
-    PROTON_DISCORD_BRIDGE = "1";
-    # Force Proton's Wine Wayland driver instead of XWayland. Proton only
-    # enables it when WAYLAND_DISPLAY is present, which the niri session sets.
-    PROTON_ENABLE_WAYLAND = "1";
   };
 
   # GStreamer plugins from systemPackages (base, bad/va, pipewire) live in
@@ -185,18 +180,6 @@
   # Network identity and firewall
   networking.hostName = "Axiom";
   networking.networkmanager.enable = true;
-  # Wi-Fi power saving is left at the system default. GameMode turns it off
-  # only while a game is running (see programs.gamemode in programs.nix) and
-  # restores the previous state afterwards.
-  #
-  # `iw` needs CAP_NET_ADMIN to change the power-save state as an
-  # unprivileged user; the gamemode hooks call this wrapper.
-  security.wrappers.iw = {
-    source = "${pkgs.iw}/bin/iw";
-    owner = "root";
-    group = "root";
-    capabilities = "cap_net_admin+ep";
-  };
   networking.networkmanager.ensureProfiles = {
     environmentFiles = [
       config.age.secrets.wifi.path
