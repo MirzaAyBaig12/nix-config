@@ -273,11 +273,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1796400457,
-        "narHash": "sha256-ddptdfGALnH3t89tg2bBAzTePIsTetOeokbCN/VNlWM=",
+        "lastModified": 1796865698,
+        "narHash": "sha256-4UUyaGoYYPrCeFFMjtkbdUqDnfS7ougA9hW6cBOMw7s=",
         "owner": "denialwm",
         "repo": "droidloom",
-        "rev": "89170b5522e4ed60b5fd666bdac4e86186938612",
+        "rev": "fe43f2d28e834821417b2ad1f9d8c97db782df52",
         "type": "github"
       },
       "original": {
