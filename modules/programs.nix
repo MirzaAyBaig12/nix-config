@@ -58,7 +58,7 @@ let
       yapfast # Discord/Matrix client (nix-ext-packages overlay, nightly prerelease)
       thunderbird # stable channel
       convey
-      geary
+
     ];
 
     # Audio and video playback.
@@ -122,6 +122,7 @@ let
       ffmpeg
       iloader # iOS sideloader (overlay in flake.nix), talks to usbmuxd, see modules/services.nix
       (python3.withPackages (ps: [ ps.pillow ]))
+      wl-mirror
     ];
 
     # Keyring, authentication, and password tools.
@@ -160,8 +161,10 @@ let
         installCheckPhase = "echo skipping winpodx tests";
       }))
 
-      # Linux Subsystem for macOS (installer + FHS launch wrappers)
-      inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.lsm-installer
+      # FreeRDP client for winpodx's RDP sessions. winpodx only supports the
+      # native xfreerdp path so far (SDL client support is still pending), and
+      # it resolves the binary via PATH, so it has to be a real system package.
+      freerdp
 
       # Utilities
       inputs.dux-gop.packages.${pkgs.stdenv.hostPlatform.system}.default
