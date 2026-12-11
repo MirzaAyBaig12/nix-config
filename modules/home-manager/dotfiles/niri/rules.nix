@@ -66,6 +66,20 @@
       { matches = [ { app-id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"; } ]; opacity = 1.00; }
       { matches = [ { app-id = "^dev\\.duxlabs\\.files$"; title = "^(Open|Save|Select|Upload|Export|Import)"; } ]; open-floating = true; }
 
+      # WinPodX apps open maximized, keeping gaps and border
+      {
+        matches = map (app-id: { inherit app-id; }) [
+          "^Microsoft\\."
+          "^MSTeams"
+          "^winpodx-uwp-"
+          "^(powerpnt|winword|excel|onenote|outlook|explorer|cmd|powershell|taskmgr|control|mstsc|wmplayer|charmap|msinfo32|msconfig|perfmon)$"
+        ];
+        open-maximized = true;
+        open-maximized-to-edges = false;
+        opacity = 1.0;
+        background-effect.blur = false;
+      }
+
       # "Download File" popups (e.g. Prism) -> small centered floating window
       {
         matches = [ { app-id = "^prism$"; title = "^Download File$"; } ];
