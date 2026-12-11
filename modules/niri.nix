@@ -69,6 +69,7 @@
       activateLinux.enable = true;
       batteryOSD.enable = true;
       calculator.enable = true;
+      commandRunner.enable = true;
       dankGifSearch.enable = true;
       emojiPicker.enable = true;
       modernClock.enable = true;

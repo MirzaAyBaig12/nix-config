@@ -536,7 +536,7 @@
           "id": "focusedWindow",
           "enabled": true,
           "focusedWindowShowIcon": true,
-          "focusedWindowSize": 0,
+          "focusedWindowSize": 1,
           "focusedWindowShowAppName": true
         },
         {
@@ -1036,6 +1036,18 @@
         "firstLine": "Activate NixOS",
         "secondLine": "Go to /etc/nixos/productkey.nix"
       }
+    },
+    {
+      "id": "dw_1796864458478_j53f78itl",
+      "widgetType": "prayerTimesEnhanced",
+      "name": "Prayer Times",
+      "enabled": true,
+      "config": {
+        "autoLocation": false,
+        "latitude": "49.0253",
+        "longitude": "-122.8029",
+        "timeZoneOffset": "-7"
+      }
     }
   ],
   "builtInPluginSettings": {
@@ -1064,7 +1076,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 50,
+  "configVersion": 51,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
@@ -1200,5 +1212,57 @@
   "connectedFrameBarStyleBackups": {},
   "frameEnabled": false,
   "controlCenterColumns": 8,
-  "batteryPostLockMonitorTimeout": 300
+  "batteryPostLockMonitorTimeout": 300,
+  "appIdSubstitutions": [
+    {
+      "pattern": "Spotify",
+      "replacement": "spotify",
+      "type": "exact"
+    },
+    {
+      "pattern": "beepertexts",
+      "replacement": "beeper",
+      "type": "exact"
+    },
+    {
+      "pattern": "home assistant desktop",
+      "replacement": "homeassistant-desktop",
+      "type": "exact"
+    },
+    {
+      "pattern": "com.transmissionbt.transmission",
+      "replacement": "transmission-gtk",
+      "type": "contains"
+    },
+    {
+      "pattern": "^steam_app_(\\d+)$",
+      "replacement": "steam_icon_$1",
+      "type": "regex"
+    },
+    {
+      "pattern": "^Microsoft\\.Office\\.POWERPNT\\.",
+      "replacement": "winpodx-microsoft-powerpoint",
+      "type": "regex"
+    },
+    {
+      "pattern": "^Microsoft\\.Office\\.WINWORD\\.",
+      "replacement": "winpodx-microsoft-word",
+      "type": "regex"
+    },
+    {
+      "pattern": "^Microsoft\\.Office\\.EXCEL\\.",
+      "replacement": "winpodx-microsoft-excel",
+      "type": "regex"
+    },
+    {
+      "pattern": "^Microsoft\\.Office\\.ONENOTE\\.",
+      "replacement": "winpodx-microsoft-onenote",
+      "type": "regex"
+    },
+    {
+      "pattern": "^Microsoft\\.Office\\.OUTLOOK\\.",
+      "replacement": "winpodx-microsoft-outlook",
+      "type": "regex"
+    }
+  ]
 }

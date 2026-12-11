@@ -17,6 +17,18 @@
     "noTrigger": false,
     "trigger": "calc"
   },
+  "commandRunner": {
+    "enabled": true,
+    "trigger": ">",
+    "terminal": "ghostty",
+    "execFlag": "-e",
+    "history": [
+      "winpodx pod stop",
+      "opencode2 --continue",
+      "winpodx app run powerpoint",
+      "winpodx status"
+    ]
+  },
   "dankGifSearch": {
     "enabled": true
   },
@@ -47,7 +59,9 @@
     "iconOnly": false,
     "method": "Auto (based on location)",
     "school": "1",
-    "use12H": false
+    "use12H": false,
+    "lat": "49.0253",
+    "lon": "-122.8029"
   },
   "quranWidget": {
     "enabled": true
@@ -67943,5 +67957,14 @@
   },
   "dankGearyMail": {
     "enabled": true
+  },
+  "prayerTimesEnhanced": {
+    "enabled": true,
+    "autoLocation": false,
+    "calcMethod": "isna",
+    "asrMethod": "hanafi",
+    "latitude": "49.0253",
+    "longitude": "-122.8029",
+    "timeZoneOffset": "-7"
   }
 }
