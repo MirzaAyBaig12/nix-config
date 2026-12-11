@@ -9,7 +9,7 @@
   # Machine key agenix uses to decrypt at boot. Make it once with:
   #   sudo ssh-keygen -t ed25519 -N "" -C axiom-host -f /etc/ssh/ssh_host_ed25519_key
   # (sshd does not need to be enabled.)
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  age.identityPaths = [ "/var/lib/agenix/pq.key" "/etc/ssh/ssh_host_ed25519_key" ];
 
   # Your GitHub SSH key. Decrypted to /run/agenix/ssh-private-key at boot.
   age.secrets.github-ssh-key = {
