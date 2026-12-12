@@ -236,21 +236,6 @@ in
     defaultNetwork.settings.dns_enabled = true;
   };
 
-  virtualisation.docker = {
-    enable = true;
-    autoPrune.enable = true;
-  };
-
-  # dockur/windows runs wsddn as uid 995 inside the container, which is the
-  # same uid as the host's rtkit user (no userns remap). rtkit-daemon caps
-  # RLIMIT_NPROC at 3 for that uid, so if the container restarts first,
-  # rtkit's pthread_create fails, it hangs without answering on D-Bus, and
-  # xdg-desktop-portal/WirePlumber time out. Start rtkit before docker.
-  systemd.services.docker = {
-    after = [ "rtkit-daemon.service" ];
-    wants = [ "rtkit-daemon.service" ];
-  };
-
   virtualisation.containers.containersConf.settings.engine.image_copy_tmp_dir = lib.mkForce "/tmp";
 
   system.userActivationScripts.winpodxConfig = ''
