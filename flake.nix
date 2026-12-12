@@ -2,7 +2,8 @@
   description = "Комиссар Блятников's Nix Flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+    nixos-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -40,7 +41,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    catppuccin.url = "github:catppuccin/nix";
+    catppuccin = {
+      url = "github:catppuccin/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     dux-shell = {
       url = "github:duxlabs-dev/dux-shell/master";
@@ -77,7 +81,10 @@
 
     dux-qt-base.url = "github:duxlabs-dev/dux-qt-base";
 
-    blip.url = "github:blip-net/nix";
+    blip = {
+      url = "github:blip-net/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     mac-style-plymouth = {
       url = "github:SergioRibera/s4rchiso-plymouth-theme";
@@ -89,7 +96,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixcord.url = "github:4evy/nixcord";
+    nixcord = {
+      url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nix-ext-packages.url = "github:MirzaAyBaig12/nix-ext-packages";
 
@@ -137,7 +147,10 @@
       url = "github:epireyn/niri-flake";
     };
 
-    chatgpt-desktop.url = "github:alioguzhan/chatgpt-desktop-flake";
+    chatgpt-desktop = {
+      url = "github:alioguzhan/chatgpt-desktop-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     helium = {
       url = "github:amaanq/helium-flake";
@@ -149,7 +162,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lumine-capture.url = "github:Netflate/LumineCapture";
+    lumine-capture = {
+      url = "github:Netflate/LumineCapture";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
@@ -159,7 +175,10 @@
       };
     };
 
-    droidloom.url = "github:denialwm/droidloom/nixos";
+    droidloom = {
+      url = "github:denialwm/droidloom/nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
