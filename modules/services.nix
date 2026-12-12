@@ -64,16 +64,13 @@
   services.usbmuxd.enable = true;
 
   # -------------------------------------------------------------------------
-  # Printing and scanning
+  # Printing
   # -------------------------------------------------------------------------
 
   services.printing = {
     enable = true;
     drivers = [ pkgs.hplip ];
   };
-
-  hardware.sane.enable = true;
-  hardware.sane.extraBackends = [ pkgs.hplipWithPlugin ];
 
   # Printer/scanner discovery on the local network.
   services.avahi = {

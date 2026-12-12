@@ -125,8 +125,14 @@
     "splash"
     "rd.udev.log_level=3"
     "rd.systemd.show_status=auto"
+    # DMA hardening: confine devices to their IOMMU domains. Honoured on
+    # bare metal; ignored harmlessly under virtualisation.
+    "intel_iommu=on"
+    "iommu=pt"
   ];
-  boot.kernelPackages = pkgs.linuxPackages_testing;
+  # `testing` is an upstream release-candidate stream; use the newest stable
+  # kernel for a hardened daily driver (switch back if new hardware needs it).
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Compressed RAM (zram). zstd gives ~3:1 on typical desktop memory and the
   # i7-1255U handles it easily, lz4 is faster but compresses way worse.
@@ -146,6 +152,12 @@
     "vm.page-cluster" = 0; # no readahead, zram has no seek penalty
     "vm.watermark_boost_factor" = 0; # stop the kernel over-reclaiming
     "vm.watermark_scale_factor" = 125; # wake kswapd earlier, less stalls
+
+    # Hardening: strict reverse-path filtering for spoofed/martian sources.
+    # (Docker used to force these to 0; nothing needs asymmetric routing now.)
+    "net.ipv4.conf.all.rp_filter" = 1;
+    "net.ipv4.conf.default.rp_filter" = 1;
+    "net.ipv4.tcp_syncookies" = 1;
   };
 
   # Disk swapfile stays as a last-resort backstop behind zram (prio -1)

@@ -40,9 +40,11 @@
   #       iets (hiPrio); anything it doesn't implement execs Lix.
   iets.classic.enable = true;
 
+  # Do NOT add "docker"/"podman" here: both grant root-equivalent access to
+  # their daemon sockets, which turns any code running as this user into root.
+  # Podman stays available rootless without the group; privileged containers
+  # must go through sudo.
   users.users.ayaan_mirza.extraGroups = [
-    "docker"
-    "podman"
     "kvm"
     "video"
     "render"

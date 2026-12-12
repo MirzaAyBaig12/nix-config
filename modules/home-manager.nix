@@ -38,6 +38,7 @@
         ./home-manager/dotfiles/web-apps.nix
         ./home-manager/dotfiles/zen.nix
         ./home-manager/dotfiles/zsh.nix
+        ./home-manager/secrets-hardening.nix
       ];
 
       # Qt 5 and Qt 6 use qtct for palette/font settings and Kvantum for
