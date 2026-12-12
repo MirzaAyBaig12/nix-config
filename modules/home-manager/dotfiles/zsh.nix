@@ -16,6 +16,10 @@
       ignoreSpace = true;
     };
     initContent = ''
+      # Private-by-default files: new browser profiles, histories, keys and
+      # temp files are created 0600/0700, so other local users can't read them.
+      umask 077
+
       # up/down = history search by PREFIX (type "nh" + up -> only cmds starting with nh)
       autoload -U up-line-or-beginning-search down-line-or-beginning-search
       zle -N up-line-or-beginning-search
@@ -46,8 +50,10 @@
       export PATH="$HOME/.npm-global/bin:$PATH"
       export PATH="/home/ayaan_mirza/.local/share/pi-node/node-v22.23.2-linux-x64/bin:$PATH"
       export NIX_CONFIG="access-tokens = github.com=$(gh auth token)"
-      # agenix-decrypted secrets -> env vars (read at shell start, never in the nix store)
-      [ -r /run/agenix/cloudflare-api-token ] && export CLOUDFLARE_API_TOKEN="$(cat /run/agenix/cloudflare-api-token)"
+      # Secrets are NOT exported into the global environment: any process (and
+      # root, via /proc/<pid>/environ) could read them. Wrap the command that
+      # needs the Cloudflare token instead, e.g. `cf wrangler deploy`.
+      cf() { CLOUDFLARE_API_TOKEN="$(cat /run/agenix/cloudflare-api-token)" "$@"; }
       mkdir -p "$HOME/.cache/zsh"
       export ZSH_COMPDUMP="$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
 
