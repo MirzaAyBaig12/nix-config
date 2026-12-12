@@ -1152,6 +1152,19 @@
         "type": "github"
       }
     },
+    "nixos-stable": {
+      "locked": {
+        "lastModified": 1797017673,
+        "narHash": "sha256-Cx6EL0p+aPGVgahpO5NB3z3iPT21IitThob5I1HX4dc=",
+        "rev": "66c57d8321982360dbdfea29dc7815778ae28b97",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.2099.66c57d832198/nixexprs.tar.xz?lastModified=1797017673&rev=66c57d8321982360dbdfea29dc7815778ae28b97"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1791594108,
@@ -1274,17 +1287,14 @@
     "nixpkgs_14": {
       "locked": {
         "lastModified": 1796840808,
-        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
+        "narHash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk=",
         "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz?lastModified=1796840808&rev=a349d4b3ce421fa2a68b233bf13609665ebf0884"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
     "nixpkgs_2": {
@@ -1419,11 +1429,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797105640,
-        "narHash": "sha256-rFQU+V7GJXHSWTFSBoLumMgN9x80Vh+ilFlT8Eh37x4=",
+        "lastModified": 1797107721,
+        "narHash": "sha256-c+mpz62wlNB23lFFe5z1V+tzMPiM23WrzZWYilAosb0=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "1c963b629d75ae4cf8c30e291683f19c0056f27b",
+        "rev": "397c693afecd126422dcee45afe2e5acf872a8b7",
         "type": "github"
       },
       "original": {
@@ -1568,6 +1578,7 @@
         "nix-secrets": "nix-secrets",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixcord": "nixcord",
+        "nixos-stable": "nixos-stable",
         "nixpkgs": "nixpkgs_14",
         "nur": "nur",
         "papirus-flake": "papirus-flake",
