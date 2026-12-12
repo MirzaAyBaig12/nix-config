@@ -21,6 +21,7 @@
 
     # Download manager (browser extension + native host wired up in dotfiles/zen.nix)
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.prism-download-manager
+    inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.free-download-manager
     # Music
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.flacora
     inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system}.antra
