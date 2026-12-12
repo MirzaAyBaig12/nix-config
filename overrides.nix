@@ -80,21 +80,27 @@
         (
           final: prev:
           let
-            comodoDvIntermediate = final.fetchurl {
+            # From nixos-stable: unstable's nanopb generator breaks this build.
+            stable = import inputs.nixos-stable {
+              inherit (final.stdenv.hostPlatform) system;
+              inherit (prev) config;
+            };
+
+            comodoDvIntermediate = stable.fetchurl {
               url = "http://crt.comodoca.com/COMODORSADomainValidationSecureServerCA.crt";
               hash = "sha256-AqtX5OZ6DLSN0v80gw6KxA9EdvsIymvj9c2Eb2RoQPA=";
             };
 
             chiakiCaBundle =
-              final.runCommand "chiaki-ca-bundle.crt" { nativeBuildInputs = [ final.openssl ]; }
+              stable.runCommand "chiaki-ca-bundle.crt" { nativeBuildInputs = [ stable.openssl ]; }
                 ''
-                  cat ${final.cacert}/etc/ssl/certs/ca-bundle.crt > $out
+                  cat ${stable.cacert}/etc/ssl/certs/ca-bundle.crt > $out
                   openssl x509 -inform DER -in ${comodoDvIntermediate} >> $out
                 '';
           in
           {
-            chiaki-ng = prev.chiaki-ng.overrideAttrs (old: {
-              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.makeWrapper ];
+            chiaki-ng = stable.chiaki-ng.overrideAttrs (old: {
+              nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ stable.makeWrapper ];
 
               # v1.10.1 enables "direct frame mapping" (zero-copy) by default.
               # On this Intel iHD/VAAPI + Vulkan setup the VAAPI surface pool
@@ -121,18 +127,18 @@
               # performance profile; chiaki-cli stays unwrapped by GameMode.
               postFixup = (old.postFixup or "") + ''
                 mv "$out/bin/chiaki" "$out/bin/.chiaki-real"
-                makeWrapper "${final.gamemode}/bin/gamemoderun" "$out/bin/chiaki" \
+                makeWrapper "${stable.gamemode}/bin/gamemoderun" "$out/bin/chiaki" \
                   --add-flag "$out/bin/.chiaki-real" \
                   --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
                   --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
                   --set-default LIBVA_DRIVER_NAME iHD \
-                  --prefix LIBVA_DRIVERS_PATH : "${final.intel-media-driver}/lib/dri" \
+                  --prefix LIBVA_DRIVERS_PATH : "${stable.intel-media-driver}/lib/dri" \
                   --unset QT_STYLE_OVERRIDE
                 wrapProgram "$out/bin/chiaki-cli" \
                   --prefix SSL_CERT_FILE : "${chiakiCaBundle}" \
                   --prefix CURL_CA_BUNDLE : "${chiakiCaBundle}" \
                   --set-default LIBVA_DRIVER_NAME iHD \
-                  --prefix LIBVA_DRIVERS_PATH : "${final.intel-media-driver}/lib/dri" \
+                  --prefix LIBVA_DRIVERS_PATH : "${stable.intel-media-driver}/lib/dri" \
                   --unset QT_STYLE_OVERRIDE
               '';
             });
@@ -167,14 +173,24 @@
           });
         })
 
-        # HPLIP: drivers only.
-        (final: prev: {
-          hplip = (prev.hplip.override { withQt5 = false; }).overrideAttrs (old: {
-            postInstall = (old.postInstall or "") + ''
-              rm -f $out/share/applications/hplip.desktop
-            '';
-          });
-        })
+        # HPLIP: plain cached build from nixos-stable.
+        # passthru only labels the SANE backend for unstable's module; it does
+        # not change the derivation, so the binary cache still matches.
+        (final: prev:
+          let
+            stable = import inputs.nixos-stable {
+              inherit (final.stdenv.hostPlatform) system;
+              inherit (prev) config;
+            };
+          in
+          {
+            hplip = stable.hplip.overrideAttrs (old: {
+              passthru = (old.passthru or { }) // {
+                saneBackendNames = [ "hpaio" ];
+              };
+            });
+          }
+        )
 
         # ChatGPT: only claim codex:// so it stops advertising itself as a
         # handler for http/https and office files (it was hijacking links).
