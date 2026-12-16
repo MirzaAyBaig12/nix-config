@@ -455,7 +455,7 @@
     }
   ],
   "networkPreference": "wifi",
-  "iconThemeDark": "Papirus-Dark",
+  "iconThemeDark": "System Default",
   "cursorSettings": {
     "theme": "Bibata-Material-Lilac",
     "size": 30,
@@ -709,7 +709,8 @@
       "islandRouteNotificationCenter": "follow",
       "islandSystemOsd": true,
       "islandSatelliteGap": 12,
-      "island": false
+      "island": false,
+      "surfaceColor": "s"
     },
     {
       "id": "dot1791003346538",
@@ -1180,7 +1181,7 @@
   "radiusMode": "scale",
   "radiusStrength": 50,
   "niriLayoutRadiusOverride": -1,
-  "matugenTemplateNeovim": true,
+  "matugenTemplateNeovim": false,
   "matugenTemplateNeovimSettings": {
     "dark": {
       "baseTheme": "catppuccin",
@@ -1195,7 +1196,7 @@
   "iconThemePerMode": false,
   "updaterIncludeFlatpak": false,
   "osdPosition": 5,
-  "blurStrength": 35,
+  "blurStrength": 40,
   "lockDateFormat": "ddd d MMM yyyy",
   "clockDateFormat": "",
   "firstDayOfWeek": 2,
@@ -1208,7 +1209,7 @@
   "interfaceStyle": "expressive",
   "floatingWindowTitleBars": true,
   "controlCenterRows": 0,
-  "motionDuration": 0,
+  "motionDuration": 2,
   "connectedFrameBarStyleBackups": {},
   "frameEnabled": false,
   "controlCenterColumns": 8,
@@ -1264,5 +1265,16 @@
       "replacement": "winpodx-microsoft-outlook",
       "type": "regex"
     }
-  ]
+  ],
+  "terminalOpacity": 85,
+  "matugenTemplateVscode": false,
+  "matugenTemplateZed": false,
+  "settingsWindowLayout": "hidden",
+  "springBounce": 1,
+  "motionEffect": 1,
+  "centeringMode": "index",
+  "osdPowerProfileEnabled": true,
+  "osdKeyboardLayoutEnabled": true,
+  "osdDoNotDisturbEnabled": true,
+  "wellbeingBreaksEnabled": false
 }
