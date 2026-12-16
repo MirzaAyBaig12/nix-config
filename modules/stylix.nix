@@ -17,7 +17,12 @@ in
 {
   # Install outside the per-user profile too so system GTK apps can resolve the
   # theme from the system XDG data directories.
-  environment.systemPackages = [ catppuccinGtkTheme ];
+  environment.systemPackages = [ 
+    catppuccinGtkTheme
+    catppuccin-papirus
+    adwaita-icon-theme
+    hicolor-icon-theme
+  ];
 
   # System-wide Catppuccin ports (tty, console, bootloader, etc). Mocha + Mauve everywhere.
   # Stylix autoEnable is off (below), so catppuccin is what themes stuff.

@@ -37,9 +37,11 @@
 
           tauridium = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.tauridium;
 
-          # Firefox/Zen native messaging host for Prism (from the package's passthru).
-          prismNativeHost =
-            inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.prism-download-manager.nativeMessagingHost;
+          # Same build catppuccin.gtk.icon uses (mocha + mauve).
+          catppuccin-papirus = prev.catppuccin-papirus-folders.override {
+            flavor = "mocha";
+            accent = "mauve";
+          };
         })
       ];
     }
@@ -287,10 +289,6 @@
 
           helium = inputs.helium.packages.${prev.stdenv.hostPlatform.system}.default;
         })
-
-        # Papirus from upstream master (folder colour is set where the
-        # icon theme is configured, in home-manager/stylix.hm.nix).
-        inputs.papirus-flake.overlays.default
       ];
     }
   ];

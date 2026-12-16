@@ -94,9 +94,6 @@ let
       grim
       slurp
       satty
-      adwaita-icon-theme
-      papirus-git-magenta
-      hicolor-icon-theme
       gnome-maps
       openscreen
     ];
