@@ -109,11 +109,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    papirus-flake = {
-      url = "github:MirzaAyBaig12/papirus-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     music2dap = {
       url = "github:MirzaAyBaig12/music2dap";
       inputs.nixpkgs.follows = "nixpkgs";
