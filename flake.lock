@@ -579,25 +579,7 @@
     },
     "flake-utils_2": {
       "inputs": {
-        "systems": "systems_2"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "flake-utils_3": {
-      "inputs": {
-        "systems": "systems_4"
+        "systems": "systems_3"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -614,21 +596,6 @@
       }
     },
     "flakey-profile": {
-      "locked": {
-        "lastModified": 1712898590,
-        "narHash": "sha256-FhGIEU93VHAChKEXx905TSiPZKga69bWl1VB37FK//I=",
-        "owner": "lf-",
-        "repo": "flakey-profile",
-        "rev": "243c903fd8eadc0f63d205665a92d4df91d42d9d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lf-",
-        "repo": "flakey-profile",
-        "type": "github"
-      }
-    },
-    "flakey-profile_2": {
       "locked": {
         "lastModified": 1712898590,
         "narHash": "sha256-FhGIEU93VHAChKEXx905TSiPZKga69bWl1VB37FK//I=",
@@ -830,31 +797,6 @@
         "narHash": "sha256-rTtkbpK2Ab73LL0mUD5YToDtCYmoW+yYwJ9kVhHXIcw=",
         "rev": "626b1a678aaf76220740c569a6d12cfa57e32c51",
         "type": "tarball",
-        "url": "https://git.lix.systems/api/v1/repos/lix-project/nixos-module/archive/626b1a678aaf76220740c569a6d12cfa57e32c51.tar.gz?rev=626b1a678aaf76220740c569a6d12cfa57e32c51"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz"
-      }
-    },
-    "lix-module_2": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "flakey-profile": "flakey-profile_2",
-        "lix": [
-          "lix-source",
-          "lix"
-        ],
-        "nixpkgs": [
-          "lix-source",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797426898,
-        "narHash": "sha256-rTtkbpK2Ab73LL0mUD5YToDtCYmoW+yYwJ9kVhHXIcw=",
-        "rev": "626b1a678aaf76220740c569a6d12cfa57e32c51",
-        "type": "tarball",
         "url": "https://git.lix.systems/api/v1/repos/lix-project/nixos-module/archive/626b1a678aaf76220740c569a6d12cfa57e32c51.tar.gz"
       },
       "original": {
@@ -865,7 +807,7 @@
     "lix-source": {
       "inputs": {
         "lix": "lix",
-        "lix-module": "lix-module_2",
+        "lix-module": "lix-module",
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
@@ -887,7 +829,7 @@
         "bun2nix": "bun2nix",
         "flake-parts": "flake-parts",
         "nixpkgs": "nixpkgs_4",
-        "systems": "systems_3"
+        "systems": "systems_2"
       },
       "locked": {
         "lastModified": 1797466257,
@@ -925,7 +867,7 @@
     },
     "mac-style-plymouth": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -1413,7 +1355,6 @@
         "home-manager": "home-manager",
         "iets": "iets",
         "lanzaboote": "lanzaboote",
-        "lix-module": "lix-module",
         "lix-source": "lix-source",
         "llm-agents": "llm-agents",
         "lumine-capture": "lumine-capture",
@@ -1468,7 +1409,7 @@
           "nixpkgs"
         ],
         "nur": "nur_2",
-        "systems": "systems_5",
+        "systems": "systems_4",
         "tinted-kitty": "tinted-kitty",
         "tinted-schemes": "tinted-schemes",
         "tinted-tmux": "tinted-tmux",
@@ -1505,21 +1446,6 @@
     },
     "systems_2": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_3": {
-      "locked": {
         "lastModified": 1791244623,
         "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
         "owner": "nix-systems",
@@ -1533,7 +1459,7 @@
         "type": "github"
       }
     },
-    "systems_4": {
+    "systems_3": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -1548,7 +1474,7 @@
         "type": "github"
       }
     },
-    "systems_5": {
+    "systems_4": {
       "locked": {
         "lastModified": 1774449309,
         "narHash": "sha256-brhZ8DmuGtzkCYHJg4HEd602amKm89Y9ytsFZ5uWD1w=",
