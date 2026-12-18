@@ -103,6 +103,10 @@
     portal.enable = true;
   };
 
+  # NixOS's default unit PATH is tiny, so Dux can't launch apps (e.g. `loupe`).
+  # Skip it so the service inherits the user manager's PATH.
+  systemd.user.services.dfiles.enableDefaultPath = false;
+
   # Session-specific portals
   # scope portals by session. niri uses the gtk + gnome portals.
   # Settings (color-scheme, accent-color, icon-theme) is forced to gtk, which reads
