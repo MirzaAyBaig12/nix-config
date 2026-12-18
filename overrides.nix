@@ -37,6 +37,8 @@
 
           tauridium = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.tauridium;
 
+          rusty-teams = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.rusty-teams;
+
           # Same build catppuccin.gtk.icon uses (mocha + mauve).
           catppuccin-papirus = prev.catppuccin-papirus-folders.override {
             flavor = "mocha";

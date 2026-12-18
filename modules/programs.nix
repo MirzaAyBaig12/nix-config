@@ -54,6 +54,7 @@ let
     communication = [
       vesktop
       teams-for-linux
+      rusty-teams # native Microsoft Teams client (nix-ext-packages)
       telegram-desktop
       yapfast # Discord/Matrix client (nix-ext-packages overlay, nightly prerelease)
       thunderbird # stable channel
