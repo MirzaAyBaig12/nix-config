@@ -19,9 +19,9 @@ in
   # theme from the system XDG data directories.
   environment.systemPackages = [ 
     catppuccinGtkTheme
-    catppuccin-papirus
-    adwaita-icon-theme
-    hicolor-icon-theme
+    pkgs.catppuccin-papirus
+    pkgs.adwaita-icon-theme
+    pkgs.hicolor-icon-theme
   ];
 
   # System-wide Catppuccin ports (tty, console, bootloader, etc). Mocha + Mauve everywhere.
