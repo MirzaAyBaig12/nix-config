@@ -11,7 +11,7 @@ let
     # Web browsers and progressive web app support.
     browsers = [
       firefoxpwa
-      firefox
+      zen-browser-aliases # firefox/zen/zen-browser -> zen-twilight, system wide
       librewolf
       helium
       kdePackages.konqueror
@@ -45,10 +45,10 @@ let
       ferdium
       tauridium # lightweight Ferdium-compatible web app hub (nix-ext-packages overlay)
       onlyoffice-desktopeditors
-      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.wordcraft # Word clone
-      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
-      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
-      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.wordcraft # Word clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
       dux-calendar
       chatgpt
       claude-desktop
@@ -125,6 +125,7 @@ let
       iloader # iOS sideloader (overlay in flake.nix), talks to usbmuxd, see modules/services.nix
       (python3.withPackages (ps: [ ps.pillow ]))
       wl-mirror
+      inputs.tack.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     # Keyring, authentication, and password tools.
@@ -163,9 +164,9 @@ let
         installCheckPhase = "echo skipping winpodx tests";
       }))
 
-      # FreeRDP client for winpodx's RDP sessions. winpodx only supports the
-      # native xfreerdp path so far (SDL client support is still pending), and
-      # it resolves the binary via PATH, so it has to be a real system package.
+      # FreeRDP SDL client only (overridden in overrides.nix to expose sdl-freerdp
+      # and an xfreerdp->sdl-freerdp symlink for winpodx PATH lookup). No real
+      # xfreerdp client is installed.
       freerdp
 
       # Utilities
