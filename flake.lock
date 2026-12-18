@@ -434,11 +434,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797609014,
-        "narHash": "sha256-q/KCLNkV3MLGp5YKw8vnMfd0coiCN1Gr6Q3NKULnYbY=",
+        "lastModified": 1797613059,
+        "narHash": "sha256-aF4vFMRoNNcDrLHmNnbAguDyTa3o80HeH6xJBUqLegc=",
         "owner": "duxlabs-dev",
         "repo": "dux-shell",
-        "rev": "e63fe31cd5b24bad67c7330e59d04e1ee246d04b",
+        "rev": "7cc32c03430dfc58478e36dbc14f39791f6c1fa7",
         "type": "github"
       },
       "original": {
@@ -446,6 +446,18 @@
         "ref": "master",
         "repo": "dux-shell",
         "type": "github"
+      }
+    },
+    "empty": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=",
+        "type": "file",
+        "url": "file:///dev/null"
+      },
+      "original": {
+        "type": "file",
+        "url": "file:///dev/null"
       }
     },
     "fcc-nix": {
@@ -1132,11 +1144,11 @@
         "treefmt-nix": "treefmt-nix"
       },
       "locked": {
-        "lastModified": 1797613164,
-        "narHash": "sha256-xqNv43oK9BFdSfyr8anpeS6E3jqRlhfMvc5VBQYBwdg=",
+        "lastModified": 1797613800,
+        "narHash": "sha256-i8SWvP4ISee0SO46qDwC3Um/xFyeodPgh1MXgHtM2CE=",
         "owner": "4evy",
         "repo": "nixcord",
-        "rev": "441afe1a06404e6fd9055135504d0420a8d6e66b",
+        "rev": "dcbf09b277fb19d775417f35388b8e1a1ea45d4a",
         "type": "github"
       },
       "original": {
@@ -1349,11 +1361,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797611915,
-        "narHash": "sha256-q5yPgWQPTgzIKSo1PYPANhdvQm5l+5OP6cek4Kei9xI=",
+        "lastModified": 1797615292,
+        "narHash": "sha256-EKZMl4oybKUTegcLeF6wfmkFvsaI/nI8ehZGwduvz30=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "7d2a899632b4a92ed6180b21872db27af00d08fd",
+        "rev": "7baef7c0e38204ead7dd4f4a958246775c584946",
         "type": "github"
       },
       "original": {
@@ -1482,6 +1494,7 @@
         "nur": "nur",
         "proton-nix": "proton-nix",
         "stylix": "stylix",
+        "tack": "tack",
         "vscode-insiders": "vscode-insiders",
         "winpodx": "winpodx",
         "zen-browser": "zen-browser"
@@ -1584,6 +1597,32 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tack": {
+      "inputs": {
+        "empty": "empty",
+        "fenix": [
+          "tack",
+          "empty"
+        ],
+        "nixpkgs": [
+          "tack",
+          "empty"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797469642,
+        "narHash": "sha256-0/hW7AIoKrs6n0FARvUkYEjOtp2aiK3hzg6ONbPn66k=",
+        "owner": "manic-systems",
+        "repo": "tack",
+        "rev": "c1b75483b4dee11764b2e0afbd356c433926ce61",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "tack",
         "type": "github"
       }
     },
