@@ -59,7 +59,8 @@
       "root"
       "ayaan_mirza"
     ];
-    accept-flake-config = true; 
+    accept-flake-config = true;
+    auto-optimise-store = true;
 
     extra-substituters = [
       "https://nix-community.cachix.org"
@@ -72,6 +73,7 @@
       "https://nix-ext-packages.cachix.org" # CI-built cpak, nil, Dux suite (nix-ext-packages repo)
       "https://lix.cachix.org" # CI-built Lix main (nix-ext-packages repo)
       "https://applicative-systems.cachix.org" # artcraft-nix
+      "https://cache.manic.systems" # tack
     ];
 
     extra-trusted-public-keys = [
@@ -85,6 +87,7 @@
       "nix-ext-packages.cachix.org-1:Jg15MvXM0xKhn4pymDYoWfA7t5SdIGUVQeywOe9j9EU="
       "lix.cachix.org-1:Pnz9vvW0pvlTmUAFmvlx3LHseovdCUMf81z69y6AYAw="
       "applicative-systems.cachix.org-1:ND41hRBh0ST2abuI/oee3yWVf3n0FsAftyJJ/Tb7KDE="
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
     ];
   };
 
