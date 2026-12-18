@@ -24,11 +24,9 @@ in
       "vpn@proton.ch" = "proton-vpn-firefox-extension";
       "{aecec67f-0d10-4fa7-b7c7-609a2db280cf}" = "violentmonkey";
       "{e9090647-32ff-48e4-9c3c-1361e8fd270e}" = "modern-for-wikipedia";
-      "prism@prismdl.site" = "prism-download-manager"; 
       "{0a3250b1-58e0-48cb-9383-428f5adc3dc1}" = "yang-addon";
+      "fdm_ffext2@freedownloadmanager.org" = "free-download-manager-addon";
     };
-
-    nativeMessagingHosts = [ pkgs.prismNativeHost ];
 
     policies.DisableFirefoxAccounts = true;
     policies.PasswordManagerEnabled = false;
