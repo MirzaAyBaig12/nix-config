@@ -5,6 +5,10 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
     nixos-stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
 
+    # tack pinning CLI - next step is migrating these inputs into .tack
+    # deliberately no nixpkgs follow: keep upstream's lock so cache.manic.systems hits
+    tack.url = "github:manic-systems/tack";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -180,7 +184,8 @@
     };
 
     artcraft-nix = {
-      url = "github:applicative-systems/artcraft-nix";
+      url = "github:ejb1123/artcraft-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
