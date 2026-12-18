@@ -37,13 +37,13 @@
       --zen-urlbar-background: var(--ctp-surface0) !important;
       --zen-secondary-btn-color: var(--ctp-text) !important;
 
-      --zen-main-browser-background: var(--ctp-base) !important;
-      --zen-main-browser-background-old: var(--ctp-base) !important;
-      --zen-main-browser-background-toolbar: var(--ctp-base) !important;
-      --zen-main-browser-background-toolbar-old: var(--ctp-base) !important;
+      --zen-main-browser-background: var(--ctp-mantle) !important;
+      --zen-main-browser-background-old: var(--ctp-mantle) !important;
+      --zen-main-browser-background-toolbar: var(--ctp-mantle) !important;
+      --zen-main-browser-background-toolbar-old: var(--ctp-mantle) !important;
       --zen-background-opacity: 1 !important;
-      --zen-themed-toolbar-bg: var(--ctp-base) !important;
-      --zen-themed-toolbar-bg-transparent: var(--ctp-base) !important;
+      --zen-themed-toolbar-bg: var(--ctp-mantle) !important;
+      --zen-themed-toolbar-bg-transparent: var(--ctp-mantle) !important;
       --zen-appcontent-border: 1px solid var(--sidebar-background-color) !important;
 
       --toolbox-textcolor: var(--ctp-text) !important;
@@ -68,10 +68,10 @@
     /* Zen writes the per-space gradient inline on these elements. Override there. */
     #zen-browser-background,
     #zen-toolbar-background {
-      --zen-main-browser-background: var(--ctp-base) !important;
-      --zen-main-browser-background-toolbar: var(--ctp-base) !important;
-      --zen-main-browser-background-old: var(--ctp-base) !important;
-      --zen-main-browser-background-toolbar-old: var(--ctp-base) !important;
+      --zen-main-browser-background: var(--ctp-mantle) !important;
+      --zen-main-browser-background-toolbar: var(--ctp-mantle) !important;
+      --zen-main-browser-background-old: var(--ctp-mantle) !important;
+      --zen-main-browser-background-toolbar-old: var(--ctp-mantle) !important;
     }
 
     :root:not([zen-compact-mode="true"]) #navigator-toolbox {
