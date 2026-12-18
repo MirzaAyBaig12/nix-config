@@ -20,6 +20,21 @@
         "type": "github"
       }
     },
+    "artcraft-nix": {
+      "locked": {
+        "lastModified": 1793739651,
+        "narHash": "sha256-29PgkXSyQmCh5rybU8oDewQ6Ffrp/Mni/DAxEN4TcgI=",
+        "owner": "applicative-systems",
+        "repo": "artcraft-nix",
+        "rev": "398b22b9a6a8516a1e10c3642f0cc02d2db30a91",
+        "type": "github"
+      },
+      "original": {
+        "owner": "applicative-systems",
+        "repo": "artcraft-nix",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -1428,6 +1443,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "artcraft-nix": "artcraft-nix",
         "blip": "blip",
         "catppuccin": "catppuccin",
         "chatgpt-desktop": "chatgpt-desktop",

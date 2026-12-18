@@ -14,6 +14,7 @@ let
       firefox
       librewolf
       helium
+      kdePackages.konqueror
       ladybird
       tor-browser
       ungoogled-chromium
@@ -44,7 +45,10 @@ let
       ferdium
       tauridium # lightweight Ferdium-compatible web app hub (nix-ext-packages overlay)
       onlyoffice-desktopeditors
-      elixiroffice
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.wordcraft # Word clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
+      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
       dux-calendar
       chatgpt
       claude-desktop

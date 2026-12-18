@@ -21,14 +21,6 @@
     # `nix flake update lix-source` to take the latest cached Lix.
     lix-source.url = "github:MirzaAyBaig12/lix-source";
 
-    # The module itself stays on my system (cheap to build); only its Lix source is
-    # taken from lix-source.
-    lix-module = {
-      url = "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz";
-      inputs.lix.follows = "lix-source/lix";
-      inputs.nixpkgs.follows = "lix-source/nixpkgs";
-    };
-
     iets.url = "github:numtide/iets";
 
     lanzaboote = {
@@ -49,13 +41,15 @@
     dux-shell = {
       url = "github:duxlabs-dev/dux-shell/master";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dux-qt-base.follows = "dux-qt-base";
+      inputs.dux-qt-runtime.follows = "dux-qt-runtime";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
 
     dux-greeter = {
       url = "github:duxlabs-dev/dux-greeter/master";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dux-qt-base.follows = "dux-qt-base";
+      inputs.dux-qt-runtime.follows = "dux-qt-runtime";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
 
     dux-search = {
@@ -76,10 +70,20 @@
     dux-files = {
       url = "github:duxlabs-dev/dux-files/master";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.dux-qt-base.follows = "dux-qt-base";
+      inputs.dux-qt-runtime.follows = "dux-qt-runtime";
+      inputs.dank-qml-common.follows = "dank-qml-common";
     };
 
-    dux-qt-base.url = "github:duxlabs-dev/dux-qt-base";
+    # Shared QML source for Dux Shell, Greeter and Files.
+    dank-qml-common = {
+      url = "github:duxlabs-dev/dux-qml-common";
+      flake = false;
+    };
+
+    dux-qt-runtime = {
+      url = "github:duxlabs-dev/dux-qt-runtime";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     blip = {
       url = "github:blip-net/nix";
@@ -174,13 +178,16 @@
       url = "github:denialwm/droidloom/nixos";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    artcraft-nix = {
+      url = "github:applicative-systems/artcraft-nix";
+    };
   };
 
   outputs =
     {
       self,
       nixpkgs,
-      lix-module,
       iets,
       lanzaboote,
       mac-style-plymouth,
@@ -241,9 +248,8 @@
 
             # Import NixOS modules.
 
-            # Lix Module & Overlay. Comes from lix-source (which wraps the
-            # upstream module and shadows `pkgs.lix` without the stale
-            # 2.96-vs-main version warning).
+            # Lix module & overlay: Lix's own nixosModules/overlays, re-exported
+            # by lix-source.
             inputs.lix-source.nixosModules.default
 
             # iets.

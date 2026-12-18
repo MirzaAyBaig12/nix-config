@@ -71,7 +71,7 @@
       "https://niri-epireyn.cachix.org"
       "https://nix-ext-packages.cachix.org" # CI-built cpak, nil, Dux suite (nix-ext-packages repo)
       "https://lix.cachix.org" # CI-built Lix main (nix-ext-packages repo)
-      "https://papirus-git.cachix.org" # CI-built Papirus icons from master (papirus-flake repo)
+      "https://applicative-systems.cachix.org" # artcraft-nix
     ];
 
     extra-trusted-public-keys = [
@@ -84,7 +84,7 @@
       "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
       "nix-ext-packages.cachix.org-1:Jg15MvXM0xKhn4pymDYoWfA7t5SdIGUVQeywOe9j9EU="
       "lix.cachix.org-1:Pnz9vvW0pvlTmUAFmvlx3LHseovdCUMf81z69y6AYAw="
-      "papirus-git.cachix.org-1:f2BFXEphzB+InihRq1UtAS2ExPvjTzQN4vGqwzQ31qQ="
+      "applicative-systems.cachix.org-1:ND41hRBh0ST2abuI/oee3yWVf3n0FsAftyJJ/Tb7KDE="
     ];
   };
 
