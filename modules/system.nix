@@ -173,6 +173,23 @@
   # the biggest process at 10% before the desktop turns into a slideshow.
   services.earlyoom.enable = true;
 
+  # Upstream's binsh activation snippet assumes /.bin.tmp is absent or a symlink:
+  #   ln -sfn usr/bin /.bin.tmp
+  #   mv --no-target-directory /.bin.tmp /bin
+  # If a previous activation left it as a real directory, `ln -sfn` creates
+  # /.bin.tmp/bin *inside* it and the mv fails with
+  # "cannot overwrite non-directory '/bin' with directory '/.bin.tmp'", which
+  # aborts the whole switch. Clear that stale temp path first. Nothing uses it.
+  system.activationScripts.preBinsh = {
+    deps = [ "stdio" ];
+    text = ''
+      if [ -d /.bin.tmp ] && [ ! -L /.bin.tmp ]; then
+        rm -rf /.bin.tmp
+      fi
+    '';
+  };
+  system.activationScripts.binsh.deps = [ "preBinsh" ];
+
   # Compatibility paths for software that expects /bin/bash and /bin/sh
   # symlinks for /bin/bash and /bin/sh, some non nix apps and scripts hardcode them
   # instead of using PATH. /usr/bin/env is already there on nixos
