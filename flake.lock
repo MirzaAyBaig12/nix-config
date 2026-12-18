@@ -1005,11 +1005,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1797550372,
-        "narHash": "sha256-jDBOM0fYpZf9pICUxjc9tsvp/EmPTNwru60g75Jwf/4=",
+        "lastModified": 1797561516,
+        "narHash": "sha256-IUihum/41tSgUcL9PJOzWIbNWxZpnn50M9lv85gV0ck=",
         "owner": "MirzaAyBaig12",
         "repo": "nix-ext-packages",
-        "rev": "0e90c803226ec0a117dbbb507a9049ff6a1d2932",
+        "rev": "40029adec84ecda9887e95e5a85023ad01330a8b",
         "type": "github"
       },
       "original": {
