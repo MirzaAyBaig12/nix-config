@@ -114,7 +114,7 @@ in
     flavor = "mocha";
     accent = "mauve";
 
-    gtk.icon.enable = false;
+    gtk.icon.enable = true; # Catppuccin Papirus folders (mocha + mauve)
     chromium.enable = false;
     qt5ct.enable = false;
     obs.enable = true;
@@ -440,12 +440,6 @@ in
     };
     gtk3.extraConfig.gtk-decoration-layout = ":";
 
-    iconTheme = {
-      name = lib.mkForce "Papirus-Dark";
-      # Closest Papirus folder colour to Catppuccin mauve (#cba6f7).
-      # From inputs.papirus-flake.overlays.default.
-      package = pkgs.papirus-git-magenta;
-    };
     cursorTheme = {
       name = "Bibata-Material-Lilac";
       size = 30;
