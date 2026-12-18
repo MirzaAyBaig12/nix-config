@@ -343,7 +343,8 @@
       "h": 1,
       "col": 4,
       "row": 4,
-      "small": false
+      "small": false,
+      "mountPath": "/"
     },
     {
       "id": "plugin_caffeineRedesigned",
@@ -1077,7 +1078,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 51,
+  "configVersion": 52,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
