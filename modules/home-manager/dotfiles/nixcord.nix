@@ -8,7 +8,7 @@
   programs.nixcord = {
     enable = true;
 
-    discord.enable = false;
+    discord.electron.enable = false;
 
     # Enable Vesktop correctly as a top-level attribute
     vesktop.enable = true;
