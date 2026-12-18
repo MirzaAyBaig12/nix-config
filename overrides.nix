@@ -26,8 +26,6 @@
           bibata-material-cursor =
             inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.bibata-material-cursor;
 
-          elixiroffice = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.elixiroffice;
-
           iloader = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.iloader;
 
           ladybird = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.ladybird;
@@ -169,18 +167,49 @@
         # existing wrapGAppsHook wrapper so PATH and the D-Bus service
         # (whose Exec points at $out/bin) both get it, without exporting it
         # for the whole session.
+        #
+        # gnome-remote-desktop is also removed: it drags FreeRDP into the closure
+        # and this setup doesn't use GNOME remote desktop.
         (final: prev: {
           gnome-control-center = prev.gnome-control-center.overrideAttrs (old: {
+            buildInputs = prev.lib.remove prev.gnome-remote-desktop (old.buildInputs or [ ]);
             preFixup = (old.preFixup or "") + ''
               gappsWrapperArgs+=(--set XDG_CURRENT_DESKTOP gnome)
             '';
           });
         })
 
+        # Provide `firefox`/`zen`/`zen-browser` on PATH as symlinks to zen-twilight,
+        # so tools that probe for those names (e.g. rusty-teams sign-in browser
+        # detection) find Zen. Real browser comes from programs.zen-browser (HM).
+        (
+          final: prev:
+          let
+            zenPkg = inputs.zen-browser.packages.${final.stdenv.hostPlatform.system}.twilight;
+            mkZenAlias =
+              name:
+              final.runCommand "zen-alias-${name}" { } ''
+                mkdir -p $out/bin
+                ln -s ${zenPkg}/bin/zen-twilight $out/bin/${name}
+              '';
+          in
+          {
+            zen-browser-aliases = final.symlinkJoin {
+              name = "zen-browser-aliases";
+              paths = [
+                (mkZenAlias "firefox")
+                (mkZenAlias "zen")
+                (mkZenAlias "zen-browser")
+              ];
+            };
+          }
+        )
+
         # HPLIP: plain cached build from nixos-stable.
         # passthru only labels the SANE backend for unstable's module; it does
         # not change the derivation, so the binary cache still matches.
-        (final: prev:
+        (
+          final: prev:
           let
             stable = import inputs.nixos-stable {
               inherit (final.stdenv.hostPlatform) system;
@@ -196,15 +225,41 @@
           }
         )
 
-        # ChatGPT: only claim codex:// so it stops advertising itself as a
-        # handler for http/https and office files (it was hijacking links).
+        # FreeRDP: expose only sdl-freerdp, plus an xfreerdp name as a symlink to it.
+        # winpodx resolves "xfreerdp" from PATH (it doesn't support the SDL client
+        # path yet), so the alias keeps it working without installing the xfreerdp client.
         (final: prev: {
-          chatgpt = prev.chatgpt.overrideAttrs (old: {
-            postInstall = (old.postInstall or "") + ''
-              sed -i 's|^MimeType=.*|MimeType=x-scheme-handler/codex;|' \
-                "$out/share/applications/chatgpt.desktop"
-            '';
-          });
+          freerdp =
+            final.runCommand "sdl-freerdp"
+              {
+                inherit (prev.freerdp) version;
+                pname = "sdl-freerdp";
+                meta = prev.freerdp.meta // {
+                  mainProgram = "sdl-freerdp";
+                };
+              }
+              ''
+                mkdir -p "$out/bin"
+                ln -s ${prev.freerdp}/bin/sdl-freerdp "$out/bin/sdl-freerdp"
+                ln -s ${prev.freerdp}/bin/sdl-freerdp "$out/bin/xfreerdp"
+              '';
+        })
+
+        # ChatGPT: comes from the chatgpt-desktop flake. Only claim codex://
+        # so it stops advertising itself as a handler for http/https and
+        # office files (it was hijacking links).
+        (final: prev: {
+          chatgpt =
+            inputs.chatgpt-desktop.packages.${final.stdenv.hostPlatform.system}.chatgpt.overrideAttrs
+              (old: {
+                # Newer releases ship remote-control-device-key.node which links
+                # against TPM2-TSS; provide it so autoPatchelf can satisfy it.
+                buildInputs = (old.buildInputs or [ ]) ++ [ final.tpm2-tss ];
+                postInstall = (old.postInstall or "") + ''
+                  sed -i 's|^MimeType=.*|MimeType=x-scheme-handler/codex;|' \
+                    "$out/share/applications/chatgpt.desktop"
+                '';
+              });
         })
 
         # Teams: upstream ships a desktop entry named "Microsoft Teams
