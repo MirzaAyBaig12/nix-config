@@ -45,10 +45,10 @@ let
       ferdium
       tauridium # lightweight Ferdium-compatible web app hub (nix-ext-packages overlay)
       onlyoffice-desktopeditors
-      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.wordcraft # Word clone
-      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
-      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
-      inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
+      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.wordcraft # Word clone
+      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
+      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
+      # inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
       dux-calendar
       chatgpt
       claude-desktop
