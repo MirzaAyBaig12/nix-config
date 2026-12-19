@@ -48,6 +48,7 @@ let
       inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.deckcraft # PowerPoint clone
       inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.gridcraft # Excel clone
       inputs.artcraft-nix.packages.${pkgs.stdenv.hostPlatform.system}.pdfcraft # Acrobat clone
+      rt-pdf # offline PDF reader/editor (nix-ext-packages)
       dux-calendar
       chatgpt
       claude-desktop
@@ -100,6 +101,7 @@ let
       satty
       gnome-maps
       openscreen
+      snapshot
     ];
 
     # General command line and desktop utilities.
