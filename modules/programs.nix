@@ -27,7 +27,6 @@ let
       just
       nodejs
       sassc
-      python3
       python3Packages.pip
       python3Packages.virtualenv
       zed-editor
