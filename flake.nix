@@ -91,7 +91,9 @@
             dux-files.nixosModules.dux-files
 
             # Use the flake's Dux Files module instead of nixpkgs' module.
-            { disabledModules = [ "programs/dux-files.nix" ]; }
+            { disabledModules = [ 
+              "programs/dux-files.nix" 
+            ]; }
 
             # Blip.
             blip.nixosModules.default
