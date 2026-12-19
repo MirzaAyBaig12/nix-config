@@ -26,6 +26,7 @@
         ./home-manager/dms.config.nix
         ./home-manager/dotfiles/chromium.nix
         ./home-manager/dotfiles/fastfetch.nix
+        ./home-manager/dotfiles/freerdp.nix
         ./home-manager/dotfiles/ghostty.nix
         ./home-manager/dotfiles/git.nix
         ./home-manager/dotfiles/niri.config.nix
