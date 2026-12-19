@@ -41,6 +41,20 @@
     mode = "0400";
   };
 
+  # GitHub access token for nix (avoids API rate limits when fetching flake inputs).
+  # File contains one line: `access-tokens = github.com=<token>`. Owned by the user because
+  # the nix CLI (not just the daemon) reads it when fetching flakes. Only the runtime path
+  # goes into nix.conf, never the token. `!include` = don't error if the file is missing.
+  age.secrets.nix-access-tokens = {
+    file = "${inputs.nix-secrets}/secrets/nix-access-tokens.age";
+    owner = config.users.users.ayaan_mirza.name;
+    group = config.users.users.ayaan_mirza.group;
+    mode = "0400";
+  };
+  nix.extraOptions = ''
+    !include ${config.age.secrets.nix-access-tokens.path}
+  '';
+
   # Add more secrets below. `node scripts/add-secret.mjs` in ~/nix-secrets
   # prints a ready-to-paste block for each one.
 }
