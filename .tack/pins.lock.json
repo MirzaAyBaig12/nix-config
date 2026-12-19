@@ -35,6 +35,7 @@
     "nur": "github:nix-community/NUR",
     "proton-nix": "github:akazdayo/proton-nix",
     "stylix": "github:nix-community/stylix",
+    "tack": "github:manic-systems/tack",
     "vscode-insiders": "github:iosmanthus/code-insiders-flake",
     "winpodx": "github:kernalix7/winpodx",
     "zen-browser": "github:0xc000022070/zen-browser-flake"
@@ -351,6 +352,15 @@
     "rev": "e58bc9045048a20e8e69198b698924c3eac045e5",
     "narHash": "sha256-36R2EmHGmBeV716Au00MlA5Jwnf3nPrmLb2u4BNghdQ=",
     "lastModified": 1796772142,
+    "public": true
+  },
+  "tack": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "tack",
+    "rev": "c1b75483b4dee11764b2e0afbd356c433926ce61",
+    "narHash": "sha256-0/hW7AIoKrs6n0FARvUkYEjOtp2aiK3hzg6ONbPn66k=",
+    "lastModified": 1797469642,
     "public": true
   },
   "vscode-insiders": {
