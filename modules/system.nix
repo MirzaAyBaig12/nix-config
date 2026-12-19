@@ -16,9 +16,10 @@
     NH_ELEVATION_STRATEGY = "sudo";
     # Tells the `agenix` command where its rules live (works from any folder).
     AGENIX_RULES = "/home/ayaan_mirza/nix-secrets/agenix-rules.nix";
+    # Let tack read GitHub/GitLab access-tokens from nix.conf.
+    TACK_NIX_CONF_TOKENS = "1";
     XCURSOR_THEME = "Bibata-Material-Lilac";
     XCURSOR_SIZE = "30";
-    NIXOS_INSTALL_BOOTLOADER = "true";
     QT_QPA_PLATFORMTHEME = lib.mkForce "qt5ct";
     NIXOS_OZONE_WL = "1"; # Force apps to use Wayland (who even uses x11 now bruh)
     LD_LIBRARY_PATH = lib.mkForce ("/etc/sane-libs:${pkgs.icu}/lib");
