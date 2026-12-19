@@ -37,6 +37,8 @@
 
           rusty-teams = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.rusty-teams;
 
+          rt-pdf = inputs.nix-ext-packages.packages.${final.stdenv.hostPlatform.system}.rt-pdf;
+
           # Same build catppuccin.gtk.icon uses (mocha + mauve).
           catppuccin-papirus = prev.catppuccin-papirus-folders.override {
             flavor = "mocha";
