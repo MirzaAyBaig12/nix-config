@@ -29,6 +29,19 @@
     ./modules/secrets.nix
   ];
 
+  # Tailscale
+  services.tailscale.enable = true;
+
+  environment.systemPackages = [ pkgs.tailscale ];
+
+  networking.firewall = {
+    enable = true;
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
+
+  programs.tack.enable = true; #Alternative flake inputs management
+
   # Nix implementation and package policy
   # Lix comes from the lix-module flake input (see flake.nix); don't set nix.package
   # here or it overrides the module.

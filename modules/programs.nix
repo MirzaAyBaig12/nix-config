@@ -125,7 +125,6 @@ let
       iloader # iOS sideloader (overlay in flake.nix), talks to usbmuxd, see modules/services.nix
       (python3.withPackages (ps: [ ps.pillow ]))
       wl-mirror
-      pkgs.tack # from nixpkgs: tack's own flake has a /dev/null placeholder input that breaks pure eval
     ];
 
     # Keyring, authentication, and password tools.
