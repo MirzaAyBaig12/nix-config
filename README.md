@@ -65,35 +65,18 @@ See [`/modules/`](./modules/) for each configuration module, and [`/modules/home
 │   │   ├── extension.json          # VSCodium extensions
 │   │   └── settings.json           # VSCodium settings
 │   └── wallpapers/                 # desktop wallpapers
+├── hosts/Axiom/                # laptop only: hardware, disks, screens
 ├── modules/
-│   ├── home-manager/
-│   │   ├── dotfiles/
-│   │   │   ├── niri.config.nix     # Niri Nix settings module and DMS service activation
-│   │   │   ├── niri/               # Nix modules for input, layout, outputs, rules, binds
-│   │   │   ├── fastfetch.nix       # links .config/fastfetch into the HM profile
-│   │   │   ├── git.nix             # Git identity and GitHub SSH key path
-│   │   │   ├── nixcord.nix         # Discord client (nixcord) settings
-│   │   │   ├── nixd.nix            # nixd LSP settings, points at this flake's option tree
-│   │   │   ├── superfile.nix       # superfile file manager + zoxide
-│   │   │   ├── vscode.nix          # VS Code settings and extensions
-│   │   │   ├── web-apps.nix        # web app desktop entries
-│   │   │   └── zsh.nix             # Oh-My-Zsh, PATH exports
-│   │   ├── gtk.hm.nix              # GTK theming (Catppuccin, gtk.css, dconf)
-│   │   ├── programs.hm.nix         # user-level home.packages and DankSearch
-│   │   ├── services.hm.nix         # user services (udiskie, icon cache)
-│   │   └── stylix.hm.nix           # HM-side Stylix (cursor, fonts, theming targets)
-│   ├── desktop.nix                 # display manager, audio, fonts, keymap, Bibata cursor
-│   ├── gtk.nix                     # Catppuccin GTK theme package, shared by both Stylix modules
-│   ├── home-manager.nix            # wires up Home Manager and its modules
-│   ├── niri.nix                    # niri compositor + DankMaterialShell, portals, xwayland-satellite
-│   ├── programs.nix                # system packages grouped by purpose, plus program options
-│   ├── secrets.nix                 # decrypts encrypted credentials from the private repo
-│   ├── services.nix                # accounts, sudo-rs, printing
-│   ├── stylix.nix                  # system-wide Stylix theming (fonts, cursor, base16 scheme)
-│   └── system.nix                  # Lanzaboote, Plymouth, networking, Waydroid, swap, mounts
-├── configuration.nix               # entry point — imports every module
-├── flake.nix / flake.lock
-├── hardware-configuration.nix
+│   ├── nixos/                  # system side, default.nix imports the lot
+│   │   └── programs/           # one module per category
+│   └── home/                   # home-manager side
+│       ├── apps/               # browsers, web apps, OBS, nixcord
+│       ├── desktop/            # niri, DMS, stylix, mime, freerdp
+│       ├── editors/            # vscode, nixd
+│       └── shell/              # zsh, starship, ghostty, git, fastfetch, superfile
+├── overlays/                   # one file per app
+├── configuration.nix           # entry point
+├── flake.nix
 └── README.md
 ```
 
@@ -203,3 +186,7 @@ User-level configuration managed through Home Manager. Keeps dotfiles and progra
 - Over-engineering — I optimize for actual usage, not hypothetical edge cases
 
 This configuration evolves as my needs and interests change — check `git log` for what's current.
+
+## Shoutout
+
+Big thanks to [AlephNought0](https://github.com/AlephNought0) for helping me improve my config. The layout takes inspo from [Faery](https://github.com/AlephNought0/Faery), go check it out.
