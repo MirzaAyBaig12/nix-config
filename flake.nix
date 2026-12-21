@@ -1,5 +1,5 @@
 {
-  description = "Комиссар Блятников's Nix Flake";
+  description = "Ayaan's NixOS flake (yes the name was a joke, it's staying)";
 
   outputs =
     { self, ... }@args:
@@ -37,80 +37,71 @@
       nixosConfigurations = {
         Axiom = nixpkgs.lib.nixosSystem {
           specialArgs = {
-            # Prebuilt Proton forks (proton-nix), shared by NixOS and HM modules.
+            # prebuilt Proton forks (proton-nix), shared by NixOS and HM modules.
             proton = inputs.proton-nix.packages.x86_64-linux;
 
-            # Patched flake inputs.
-            inputs = inputs // {
-
-              # dux-gop: skip broken Go tests.
-              dux-gop = inputs.dux-gop // {
-                packages = inputs.dux-gop.packages // {
-                  x86_64-linux = inputs.dux-gop.packages.x86_64-linux // {
-                    default = inputs.dux-gop.packages.x86_64-linux.default.overrideAttrs (old: {
-                      doCheck = false;
-                    });
-                  };
-                };
-              };
-            };
+            # patched flake inputs.
+            inputs = import ./overlays/inputs.nix inputs;
           };
 
           modules = [
-            # Main configuration.
+            # main config
             ./configuration.nix
 
             {
               nixpkgs = {
                 hostPlatform = "x86_64-linux";
                 config.allowUnfree = true;
+                config.permittedInsecurePackages = [
+                  "electron-41.10.7"
+                  "electron-39.8.10"
+                ];
               };
             }
 
-            # Import NixOS modules.
+            # nixos modules
 
-            # Lix module & overlay: Lix's own nixosModules/overlays, re-exported
-            # by lix-source.
+            # Lix overlay/module from lix-source
             inputs.lix-source.nixosModules.default
 
-            # iets.
+            # iets
             iets.nixosModules.default
             droidloom.nixosModules.default
 
-            # System Theme Management.
+            # theming
             stylix.nixosModules.stylix
             catppuccin.nixosModules.catppuccin
 
-            # Bootloader.
+            # bootloader
             lanzaboote.nixosModules.lanzaboote
 
-            # Dux Suite.
+            # Dux suite
             dux-shell.nixosModules.dank-material-shell
             dux-greeter.nixosModules.default
             dux-plugin-registry.nixosModules.default
             dux-files.nixosModules.dux-files
 
-            # Use the flake's Dux Files module instead of nixpkgs' module.
+            # use our Dux Files module, not nixpkgs' copy
             { disabledModules = [ 
               "programs/dux-files.nix" 
             ]; }
 
-            # Blip.
+            # blip
             blip.nixosModules.default
 
-            # Free Claude Code launchers and server service.
+            # fcc (claude wrappers/service)
             inputs.fcc-nix.nixosModules.default
 
-            # Containerpak.
+            # containerpak
             cpak.nixosModules.default
 
-            # Niri.
+            # niri
             niri-flake.nixosModules.niri
 
-            # Agenix.
+            # secrets (agenix)
             agenix.nixosModules.default
 
-            # Home Manager.
+            # home-manager
             home-manager.nixosModules.default
 
             {
@@ -126,25 +117,12 @@
               ];
             }
 
-            # Package overlays and package overrides (see overrides.nix).
-            ./overrides.nix
+            # overlays
+            ./overlays
 
-            # Generation revision.
+            # stamp the generation with git rev
             {
               system.configurationRevision = self.rev or self.dirtyRev or "dirty";
-            }
-
-            # Insecure packages.
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "electron-41.10.7"
-                "electron-39.8.10"
-              ];
-            }
-
-            # onlyoffice GTK2 warning.
-            {
-              nixpkgs.config.problems.handlers."gtk+".broken = "warn";
             }
           ];
         };
