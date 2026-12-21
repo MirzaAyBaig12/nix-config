@@ -3,7 +3,6 @@
 {
   imports = [
     ./shell
-    ./editors
     ./desktop
     ./apps
     ./gaming.nix
