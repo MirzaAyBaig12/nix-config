@@ -1012,7 +1012,7 @@ let
         );
 
       # layers run outermost first and a keep only cancels omits from its own
-      # layer or deeper, so a nested project cannot undo its consumer's omit
+      # layer or deeper, so a nested project can't undo its consumer's omit
       shouldOmit =
         {
           omit,

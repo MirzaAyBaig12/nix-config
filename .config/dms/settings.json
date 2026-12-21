@@ -197,6 +197,7 @@
       "spacing": 15,
       "itemSpacing": 9,
       "margin": 8,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
