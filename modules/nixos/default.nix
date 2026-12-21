@@ -13,7 +13,6 @@
     ./services.nix
     ./stylix.nix
     ./niri.nix
-    ./ollama.nix
     ./fcc.nix
     ./home-manager.nix
     ./secrets.nix
