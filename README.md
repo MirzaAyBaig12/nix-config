@@ -187,6 +187,6 @@ User-level configuration managed through Home Manager. Keeps dotfiles and progra
 
 This configuration evolves as my needs and interests change — check `git log` for what's current.
 
-## Shoutout
+## Credits and Thanks
 
 Big thanks to [AlephNought0](https://github.com/AlephNought0) for helping me improve my config. The layout takes inspo from [Faery](https://github.com/AlephNought0/Faery), go check it out.
