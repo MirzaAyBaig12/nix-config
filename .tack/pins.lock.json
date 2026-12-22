@@ -281,9 +281,9 @@
     "type": "github",
     "owner": "MirzaAyBaig12",
     "repo": "nix-ext-packages",
-    "rev": "b37f638ecca93082f5c37e8f54e36078b99cfe5f",
-    "narHash": "sha256-l75wpRePJNQxflxRzQvXIDl7B5yl/ia17k2mfEwINm4=",
-    "lastModified": 1797879091,
+    "rev": "018a165f65ff2b3f24daaac67175c6f7f3943381",
+    "narHash": "sha256-KHiaHk9SWasg80MswGbbLzbfgk0UAj5P+eyhb1gK1NU=",
+    "lastModified": 1797894139,
     "public": true
   },
   "nix-secrets": {
