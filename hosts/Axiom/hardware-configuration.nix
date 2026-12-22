@@ -14,13 +14,22 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-943f35e2-2292-4414-be4f-eee7037713d6";
-      fsType = "ext4";
+    { device = "/dev/mapper/luks-f4d9bcb9-2786-4530-9503-71e2e1413680";
+      fsType = "btrfs";
     };
 
-  boot.initrd.luks.devices."luks-943f35e2-2292-4414-be4f-eee7037713d6" =
-    { device = "/dev/disk/by-uuid/943f35e2-2292-4414-be4f-eee7037713d6";
-      crypttabExtraOpts = [ "tpm2-device=auto" ];
+  boot.initrd.luks.devices."luks-f4d9bcb9-2786-4530-9503-71e2e1413680".device = "/dev/disk/by-uuid/f4d9bcb9-2786-4530-9503-71e2e1413680";
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-f4d9bcb9-2786-4530-9503-71e2e1413680";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
+    };
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-f4d9bcb9-2786-4530-9503-71e2e1413680";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
     };
 
   fileSystems."/boot" =
