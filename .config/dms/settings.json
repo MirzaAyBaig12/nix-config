@@ -1079,7 +1079,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 52,
+  "configVersion": 53,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
@@ -1278,5 +1278,7 @@
   "osdPowerProfileEnabled": true,
   "osdKeyboardLayoutEnabled": true,
   "osdDoNotDisturbEnabled": true,
-  "wellbeingBreaksEnabled": false
+  "wellbeingBreaksEnabled": false,
+  "terminalOpacityEnabled": true,
+  "terminalOpacityOverride": true
 }
