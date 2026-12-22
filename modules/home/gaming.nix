@@ -1,6 +1,4 @@
 {
-  config,
-  lib,
   pkgs,
   inputs,
   proton,
@@ -12,12 +10,6 @@
 # gameMode, Gamescope, MangoHud, ...) lives in ../nixos/gaming.nix.
 let
   nix-ext-pkgs = inputs.nix-ext-packages.packages.${pkgs.stdenv.hostPlatform.system};
-
-  steamCompatTools = {
-    proton-ge-bin = proton.proton-ge-bin.steamcompattool;
-    proton-cachyos-bin = proton.proton-cachyos-v3-bin.steamcompattool;
-    proton-wineland-bin = proton.proton-wineland-v3-bin.steamcompattool;
-  };
 in
 {
   home.packages = [
@@ -25,34 +17,13 @@ in
     nix-ext-pkgs.sklauncher
   ];
 
-  # make declarative Steam compat tools visible in ~/.local/share/Steam/compatibilitytools.d.
-  # hydra's compat-tool scanner calls Dirent.isDirectory() and therefore ignores a
-  # top-level symlink there, so create a real dir whose entries link into the
-  # nix store. Steam/Hydra only need the top level to be a real dir.
-  home.activation.steamCompatTools = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [[ ! -v DRY_RUN ]]; then
-      compatDir="${config.xdg.dataHome}/Steam/compatibilitytools.d"
-      mkdir -p "$compatDir"
-
-      ${lib.concatStringsSep "\n" (
-        lib.mapAttrsToList (name: src: ''
-          dst="$compatDir/${name}"
-          if [[ -e "$dst" && ! -L "$dst" && ! -f "$dst/.nix-managed" ]]; then
-            echo "steamCompatTools: leaving unmanaged $dst alone" >&2
-          else
-            if [[ -L "$dst" ]]; then
-              rm -f "$dst"
-            fi
-            mkdir -p "$dst"
-            touch "$dst/.nix-managed"
-            find "$dst" -mindepth 1 -maxdepth 1 -type l -exec rm -f {} +
-            find ${lib.escapeShellArg (toString src)} -mindepth 1 -maxdepth 1 \
-              -exec ln -sfn {} "$dst/" \;
-          fi
-        '') steamCompatTools
-      )}
-    fi
-  '';
+  # declarative Steam compat tools in ~/.local/share/Steam/compatibilitytools.d
+  # (real dirs + store symlinks; see overlays/steam.nix).
+  programs.steam.extraCompatPkgs = {
+    proton-ge-bin = proton.proton-ge-bin.steamcompattool;
+    proton-cachyos-bin = proton.proton-cachyos-v3-bin.steamcompattool;
+    proton-wineland-bin = proton.proton-wineland-v3-bin.steamcompattool;
+  };
 
   programs.hydra-rpc = {
     enable = true;

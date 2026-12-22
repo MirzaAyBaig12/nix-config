@@ -11,6 +11,8 @@ let
 in
 {
   imports = [
+    ./steam.nix
+
     # these go first
     {
       nixpkgs.overlays = lib.mkBefore [
