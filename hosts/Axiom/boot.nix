@@ -46,4 +46,11 @@
   # `testing` is an upstream release-candidate stream; use the newest stable
   # kernel for a hardened daily driver (switch back if new hardware needs it).
   boot.kernelPackages = pkgs.linuxPackages_latest;
+
+  # LUKS + TPM2 auto-unlock (enroll with the `enroll-tpm` alias from default.nix).
+  # On current NixOS, scripted initrd is gone so systemd initrd is already the default.
+  boot.initrd.availableKernelModules = [ "tpm_crb" "tpm_tis" ];
+  boot.initrd.luks.devices."luks-f4d9bcb9-2786-4530-9503-71e2e1413680".crypttabExtraOpts = [
+    "tpm2-device=auto"
+  ];
 }
