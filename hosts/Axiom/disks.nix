@@ -1,6 +1,9 @@
 # extra partitions that only exist on Axiom's drive. nofail so a missing one doesn't fuck up the boot.
 { ... }:
 {
+  #Enable filesystem compression on my main partition
+  fileSystems."/".options = [ "compress=zstd" "noatime" ];   
+
   # data partitions and mounts
   fileSystems."/mnt/nvme0n1p7" = {
     device = "/dev/disk/by-uuid/EBBE-BBC8";
