@@ -1,5 +1,5 @@
 {
-  description = "Ayaan's NixOS flake (yes the name was a joke, it's staying)";
+  description = "Ayaan Mirza's NixOS flake";
 
   outputs =
     { self, ... }@args:
