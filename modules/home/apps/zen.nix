@@ -40,10 +40,12 @@ in
 
       "zen.view.experimental-no-window-controls" = true;
       "zen.theme.content-element-separation" = 12;
-      # transparency off (it never showed anything on niri). acrylic-elements is Zia's
-      # "sidebar see-through" switch, so keep it off too.
-      "zen.widget.linux.transparency" = false;
-      "zen.theme.acrylic-elements" = false;
+      # see-through browser UI, pages stay solid (allow_transparent_browser = false
+      # below). acrylic-elements is Zia's "sidebar see-through" switch.
+      # Zenppuccin level: off / subtle / medium / strong.
+      "zen.widget.linux.transparency" = true;
+      "zen.theme.acrylic-elements" = true;
+      "zenppuccin.translucency" = "medium";
 
       # catppuccin Mocha / Mauve: accent colour (Zia tints off --zen-primary-color too)
       # and force the dark scheme (0 = dark, 1 = light, 2 = follow system).

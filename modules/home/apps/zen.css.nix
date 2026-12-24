@@ -1,84 +1,26 @@
-# zen Browser userChrome.css: Catppuccin Mocha + Mauve, plus overrides for Zia / Nova UI.
-# A home-manager module, imported by ./zen.nix. Kept apart so the browser config
-# (zen.nix) isn't buried under a few hundred lines of CSS.
-{ ... }:
+# zen Browser userChrome.css: upstream Zenppuccin (tack fetch pin), plus my own
+# tweaks for Zia / Nova UI. A home-manager module, imported by ./zen.nix.
+# Previous hand-rolled theme: ./zen.css.nix.bak
+{ inputs, ... }:
 {
-  # catppuccin Mocha / Mauve browser chrome. The space background variables must be
-  # overridden on Zen's background elements themselves; setting them only on :root
-  # loses to the inline values Zen writes for each space.
+  xdg.configFile."zen/default/chrome/zenppuccin".source = "${inputs.zenppuccin}";
+
+  programs.zen-browser.profiles.default.userContent = ''
+    @import "zenppuccin/userContent.css";
+  '';
+
+  # @import has to stay above every rule, or Firefox ignores it.
   programs.zen-browser.profiles.default.userChrome = ''
-    /* Catppuccin Mocha palette and Zen design tokens, following Zenppuccin's
-       userChrome approach (MIT: github.com/avodahrwx/zenppuccin). */
+    @import "zenppuccin/userChrome.css";
+
     :root {
-      color-scheme: dark !important;
-      --ctp-crust: #11111b;
-      --ctp-base: #1e1e2e;
-      --ctp-mantle: #181825;
-      --ctp-surface0: #313244;
-      --ctp-surface1: #45475a;
-      --ctp-text: #cdd6f4;
-      --ctp-subtext0: #a6adc8;
-      --ctp-mauve: #cba6f7;
       --ctp-mauve-text: #d7b6ff;
-
-      --zen-branding-dark: var(--ctp-crust) !important;
-      --zen-branding-paper: var(--ctp-base) !important;
-      --zen-branding-bg: var(--ctp-base) !important;
-      --zen-branding-bg-reverse: var(--ctp-text) !important;
-      --zen-primary-color: #cba6f7 !important;
-      --zen-colors-primary: var(--ctp-surface0) !important;
-      --zen-colors-secondary: var(--ctp-surface1) !important;
-      --zen-colors-tertiary: var(--ctp-mantle) !important;
-      --zen-colors-hover-bg: var(--ctp-surface1) !important;
-      --zen-colors-primary-foreground: var(--ctp-text) !important;
-      --zen-colors-border: var(--ctp-surface0) !important;
-      --zen-dialog-background: var(--ctp-base) !important;
-      --zen-in-content-dialog-background: var(--ctp-base) !important;
-      --zen-urlbar-background: var(--ctp-surface0) !important;
-      --zen-secondary-btn-color: var(--ctp-text) !important;
-
-      --zen-main-browser-background: var(--ctp-mantle) !important;
-      --zen-main-browser-background-old: var(--ctp-mantle) !important;
-      --zen-main-browser-background-toolbar: var(--ctp-mantle) !important;
-      --zen-main-browser-background-toolbar-old: var(--ctp-mantle) !important;
-      --zen-background-opacity: 1 !important;
-      --zen-themed-toolbar-bg: var(--ctp-mantle) !important;
-      --zen-themed-toolbar-bg-transparent: var(--ctp-mantle) !important;
       --zen-appcontent-border: 1px solid var(--sidebar-background-color) !important;
-
-      --toolbox-textcolor: var(--ctp-text) !important;
-      --toolbox-textcolor-inactive: var(--ctp-subtext0) !important;
-      --toolbar-color: var(--ctp-text) !important;
-      --lwt-text-color: var(--ctp-text) !important;
-      --sidebar-text-color: var(--ctp-text) !important;
-      --toolbar-color-scheme: dark !important;
-      --toolbar-bgcolor: var(--ctp-base) !important;
-      --sidebar-background-color: var(--ctp-mantle) !important;
-      --arrowpanel-background: var(--ctp-base) !important;
-      --arrowpanel-color: var(--ctp-text) !important;
-      --arrowpanel-border-color: var(--ctp-surface0) !important;
-      --panel-background-color: var(--ctp-base) !important;
-      --panel-text-color: var(--ctp-text) !important;
-      --panel-border-color: var(--ctp-surface0) !important;
-      --panel-separator-color: var(--ctp-surface0) !important;
-      --popup-background-color: var(--ctp-base) !important;
-      --popup-border-color: var(--ctp-surface0) !important;
     }
 
-    /* Zen writes the per-space gradient inline on these elements. Override there. */
-    #zen-browser-background,
-    #zen-toolbar-background {
-      --zen-main-browser-background: var(--ctp-mantle) !important;
-      --zen-main-browser-background-toolbar: var(--ctp-mantle) !important;
-      --zen-main-browser-background-old: var(--ctp-mantle) !important;
-      --zen-main-browser-background-toolbar-old: var(--ctp-mantle) !important;
-    }
-
-    :root:not([zen-compact-mode="true"]) #navigator-toolbox {
-      background-color: var(--ctp-mantle) !important;
-    }
-    :root:not([zen-compact-mode="true"]) #navigator-toolbox :is(#zen-sidebar-top-buttons, #zen-sidebar-foot-buttons) {
-      background-color: var(--ctp-mantle) !important;
+    /* Use Mocha Base for Zen's empty-window canvas. */
+    :root[zen-has-empty-tab="true"] #tabbrowser-tabpanels .browserSidebarContainer {
+      background-color: var(--ctp-base) !important;
     }
 
     /* The rounded wrapper is visible as the frame around a page. Match it to the
@@ -90,11 +32,6 @@
       border: 1px solid #373445 !important;
       border-radius: 12px !important;
       box-sizing: border-box !important;
-    }
-
-    /* Use Mocha Base for Zen's empty-window canvas. */
-    :root[zen-has-empty-tab="true"] #tabbrowser-tabpanels .browserSidebarContainer {
-      background-color: var(--ctp-base) !important;
     }
 
     /* ---- Mauve buttons -----------------------------------------------------------
