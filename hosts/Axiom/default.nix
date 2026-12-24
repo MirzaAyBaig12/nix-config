@@ -18,6 +18,7 @@
     "iommu=pt"
   ];
 
-  # careful as fuck: this wipes key slot 1, and p6 is only the LUKS partition on THIS drive
-  environment.shellAliases.enroll-tpm = "sudo systemd-cryptenroll --wipe-slot=1 /dev/nvme0n1p6 && sudo systemd-cryptenroll --tpm2-device=auto /dev/nvme0n1p6";
+  # careful as fuck: wipes existing TPM2 LUKS slots on p6 (this machine's LUKS partition) then enrolls TPM2.
+  # keep another LUKS passphrase slot as fallback.
+  environment.shellAliases.enroll-tpm = "sudo sh -c 'systemd-cryptenroll --wipe-slot=tpm2 /dev/nvme0n1p6 || true; systemd-cryptenroll --tpm2-device=auto /dev/nvme0n1p6'";
 }
