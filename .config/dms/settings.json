@@ -60,7 +60,7 @@
       "enabled": true,
       "config": {
         "syncPositionAcrossScreens": true,
-        "style": "expressive",
+        "style": "stacked",
         "transparency": 0,
         "colorMode": "primary",
         "customColor": "#ffffff",
@@ -71,7 +71,7 @@
           "all"
         ],
         "autoPosition": false,
-        "weight": 100,
+        "weight": 900,
         "twoTone": true,
         "fontFamily": "Inter Display ExtraBold"
       }
@@ -137,7 +137,7 @@
           "all"
         ],
         "autoPosition": false,
-        "weight": 100,
+        "weight": 900,
         "twoTone": true,
         "fontFamily": "Inter Display ExtraBold"
       }
@@ -477,8 +477,8 @@
   "acSuspendTimeout": 1800,
   "acSuspendBehavior": 2,
   "acProfileName": "0",
-  "batteryLockTimeout": 300,
-  "batterySuspendTimeout": 15,
+  "batteryLockTimeout": 0,
+  "batterySuspendTimeout": 900,
   "batterySuspendBehavior": 2,
   "batteryProfileName": "0",
   "batteryChargeLimit": 95,
@@ -1215,7 +1215,7 @@
   "connectedFrameBarStyleBackups": {},
   "frameEnabled": false,
   "controlCenterColumns": 8,
-  "batteryPostLockMonitorTimeout": 300,
+  "batteryPostLockMonitorTimeout": 0,
   "appIdSubstitutions": [
     {
       "pattern": "Spotify",
