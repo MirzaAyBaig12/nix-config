@@ -39,9 +39,8 @@
 
   # sudo-rs because why not
   security.sudo-rs.enable = true;
-  # no pwfeedback asterisks: breaks Ghostty's password prompt detection (annoying as hell)
   security.sudo-rs.extraConfig = ''
-    Defaults !pwfeedback
+    Defaults pwfeedback
   '';
 
   security.apparmor.enable = true;
