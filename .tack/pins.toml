@@ -264,3 +264,7 @@ url = "github:0xc000022070/zen-browser-flake"
 [inputs.zen-browser.follows]
 home-manager = "home-manager"
 nixpkgs = "nixpkgs"
+
+[inputs.zenppuccin]
+url = "github:avodahrwx/zenppuccin"
+type = "fetch"
