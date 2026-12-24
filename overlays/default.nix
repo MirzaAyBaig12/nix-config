@@ -44,6 +44,7 @@ in
         (import ./claude-desktop.nix args)
         inputs.niri-flake.overlays.niri
         (import ./browsers.nix args)
+        (import ./xdg.nix)
       ];
     }
   ];
