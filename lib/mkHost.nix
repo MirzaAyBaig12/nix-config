@@ -11,7 +11,6 @@ name:
   stateVersion,
   nixos ? [ ],
   home ? [ ],
-  dotfiles ? [ ],
   overlays ? [ ],
 }:
 inputs.nixpkgs.lib.nixosSystem {
@@ -50,5 +49,5 @@ inputs.nixpkgs.lib.nixosSystem {
     { system.configurationRevision = self.rev or self.dirtyRev or "dirty"; }
   ]
   ++ nixos
-  ++ [ { home-manager.users.ayaan_mirza.imports = home ++ dotfiles; } ];
+  ++ home;
 }
