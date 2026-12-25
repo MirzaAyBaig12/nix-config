@@ -20,7 +20,7 @@
     matugen
     ffmpeg
     iloader # iOS sideloader (overlay in overlays/external.nix), talks to usbmuxd, see modules/nixos/services.nix
-    (python3.withPackages (ps: [ ps.pillow ]))
+    python3
     wl-mirror
 
     # keyring, authentication, and password tools.
