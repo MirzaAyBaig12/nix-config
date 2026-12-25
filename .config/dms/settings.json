@@ -385,14 +385,6 @@
       "showCount": true
     },
     {
-      "id": "plugin_cast",
-      "enabled": true,
-      "w": 4,
-      "h": 1,
-      "col": 0,
-      "row": 5
-    },
-    {
       "id": "builtin_vpn",
       "enabled": true,
       "w": 4,
@@ -417,6 +409,14 @@
       "small": true,
       "col": 6,
       "row": 0
+    },
+    {
+      "id": "builtin_cups",
+      "enabled": true,
+      "w": 4,
+      "h": 1,
+      "col": 0,
+      "row": 5
     }
   ],
   "spotlightSectionViewModes": {

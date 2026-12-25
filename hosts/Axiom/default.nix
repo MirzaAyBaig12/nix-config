@@ -8,8 +8,6 @@
     ./disks.nix
   ];
 
-  networking.hostName = "Axiom";
-
   home-manager.users.ayaan_mirza.imports = [ ./display.nix ];
 
   # DMA hardening, intel only. amd would want its own shit here

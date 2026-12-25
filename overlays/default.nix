@@ -3,6 +3,7 @@
   inputs,
   lib,
   config,
+  hostOverlays ? [ ],
   ...
 }:
 
@@ -36,7 +37,6 @@ in
         (import ./freerdp.nix args)
         (import ./chatgpt.nix args)
         (import ./teams.nix args)
-        (import ./obs.nix args)
         (import ./udiskie.nix args)
         inputs.vscode-insiders.overlays.default
         (import ./vscode-insiders.nix args)
@@ -45,7 +45,8 @@ in
         inputs.niri-flake.overlays.niri
         (import ./browsers.nix args)
         (import ./xdg.nix)
-      ];
+      ]
+      ++ map (path: import path args) hostOverlays;
     }
   ];
 }

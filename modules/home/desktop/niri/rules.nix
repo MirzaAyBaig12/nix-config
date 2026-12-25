@@ -63,6 +63,7 @@
       { matches = [ { app-id = "^chiaki-ng$"; } ]; open-maximized = true; }
       # all Steam games (steam_app_<id>) always open fullscreen
       { matches = [ { app-id = "^steam_app_\\d+$"; } ]; open-fullscreen = true; }
+      { matches = [ { app-id = "^com\\.mojang\\.minecraft$"; } ]; open-fullscreen = true; }
       { matches = [ { app-id = "^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"; } ]; opacity = 1.00; }
       { matches = [ { app-id = "^dev\\.duxlabs\\.files$"; title = "^(Open|Save|Select|Upload|Export|Import)"; } ]; open-floating = true; }
 

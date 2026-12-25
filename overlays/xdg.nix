@@ -1,5 +1,5 @@
 # pkgs.mkAutostart { name = "command --flags"; } -> list for xdg.autostart.entries
-# every app waits 8s so the shell (tray, theme reload) is ready first
+# every app waits 2s so the shell (tray, theme reload) is ready first
 final: prev: {
   mkAutostart =
     apps:
@@ -9,7 +9,7 @@ final: prev: {
         final.makeDesktopItem {
           inherit name;
           desktopName = name;
-          exec = "sh -c \"sleep 8; exec ${prev.lib.escape [ "\"" "\\" "`" "$" ] exec}\"";
+          exec = "sh -c \"sleep 2; exec ${prev.lib.escape [ "\"" "\\" "`" "$" ] exec}\"";
         }
       }/share/applications/${name}.desktop"
     ) apps;
