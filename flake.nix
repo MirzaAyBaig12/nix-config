@@ -10,7 +10,6 @@
       inherit (inputs)
         nixpkgs
         iets
-        lanzaboote
         mac-style-plymouth
         stylix
         catppuccin
@@ -39,9 +38,6 @@
         # theming
         stylix.nixosModules.stylix
         catppuccin.nixosModules.catppuccin
-
-        # bootloader
-        lanzaboote.nixosModules.lanzaboote
 
         # Dux suite
         dux-shell.nixosModules.dank-material-shell
@@ -81,9 +77,7 @@
           stateVersion = "26.05"; # only change on a fresh install
           nixos = [ ./modules/nixos ];
           home = [ ./modules/home ];
-
-          # device-specific overlays (imported by overlays/default.nix)
-          overlays = [ ./overlays/obs.nix ];
+          overlays = [ ./overlays/intel-media-driver.nix ];
         };
       };
     };
