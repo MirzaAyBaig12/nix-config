@@ -14,7 +14,6 @@
     ./stylix.nix
     ./niri.nix
     ./fcc.nix
-    ./home-manager.nix
     ./secrets.nix
   ];
 }

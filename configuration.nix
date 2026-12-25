@@ -1,19 +1,16 @@
-# main nixos config. if you're lost: `man configuration.nix` or `nixos-help`.
+# shared nixos config for every host. if you're lost: `man configuration.nix` or `nixos-help`.
 
-{ 
-  config, 
-  pkgs, 
-  inputs, 
-  ... 
+{
+  config,
+  pkgs,
+  inputs,
+  ...
 }:
 
 {
-  imports = [
-    # host-specific stuff (this laptop only)
-    ./hosts/Axiom
-
-    # shared modules
-    ./modules/nixos
+  nixpkgs.config.permittedInsecurePackages = [
+    "electron-41.10.7"
+    "electron-39.8.10"
   ];
 
   programs.tack.enable = true; # tack for flake inputs (less pain than raw flake.lock fiddling)
@@ -32,10 +29,8 @@
     "video"
     "render"
   ];
-  
 
-  # locale/time/state version
+  # locale/time
   time.timeZone = "America/Vancouver";
   i18n.defaultLocale = "en_CA.UTF-8";
-  system.stateVersion = "26.05"; # don't touch this unless you actually mean it
 }
