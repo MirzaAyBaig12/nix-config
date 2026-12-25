@@ -82,12 +82,6 @@ url = "github:catppuccin/nix"
 [inputs.catppuccin.follows]
 nixpkgs = "nixpkgs"
 
-[inputs.chatgpt-desktop]
-url = "github:alioguzhan/chatgpt-desktop-flake"
-
-[inputs.chatgpt-desktop.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.cpak]
 url = "github:Containerpak/cpak/v2"
 
@@ -170,12 +164,6 @@ nixpkgs = "nixpkgs"
 [inputs.iets]
 url = "github:numtide/iets"
 
-[inputs.lanzaboote]
-url = "github:nix-community/lanzaboote"
-
-[inputs.lanzaboote.follows]
-nixpkgs = "nixpkgs"
-
 [inputs.lix-source]
 url = "github:MirzaAyBaig12/lix-source"
 
@@ -240,10 +228,18 @@ url = "github:akazdayo/proton-nix"
 [inputs.proton-nix.follows]
 nixpkgs = "nixpkgs"
 
+[inputs.base16]
+url = "github:SenchoPens/base16.nix"
+patches = ["patches/base16-optional-nixpkgs.patch"]
+
+[inputs.base16.follows]
+nixpkgs = "nixpkgs"
+
 [inputs.stylix]
 url = "github:nix-community/stylix"
 
 [inputs.stylix.follows]
+base16 = "base16"
 nixpkgs = "nixpkgs"
 
 [inputs.vscode-insiders]
