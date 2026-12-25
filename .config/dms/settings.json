@@ -274,7 +274,8 @@
   "dmsWindowsFloatingSeeded": [
     "niri",
     "hyprland",
-    "mango"
+    "mango",
+    "umbriel"
   ],
   "widgetBackgroundColor": "sth",
   "niriLayoutGapsOverride": 8,
@@ -1079,7 +1080,7 @@
     "dms_qr_generator",
     "dms_settings_search"
   ],
-  "configVersion": 53,
+  "configVersion": 54,
   "wellbeingAppLimits": {},
   "dashCards": [
     {
