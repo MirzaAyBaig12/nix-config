@@ -14,7 +14,7 @@
     gamemode
     mangohud
     winetricks
-    bottles
+    #bottles
     protonplus
     mocktail
 
