@@ -48,7 +48,8 @@ in
   # needs at runtime; without it OBS reports
   # "Failed to initialize MFX ... MFX_ERR_NOT_FOUND".
   obs-studio = prev.symlinkJoin {
-    name = "${prev.obs-studio.name}-vaapi";
+    pname = "${prev.obs-studio.pname}-vaapi";
+    inherit (prev.obs-studio) version;
     paths = [ prev.obs-studio ];
     nativeBuildInputs = [ prev.makeWrapper ];
     postBuild = ''
